@@ -1,105 +1,103 @@
 import React from 'react';
-import { ArrowUpRight, FileSpreadsheet, BarChart3, Database, Briefcase } from 'lucide-react';
+import { 
+  TrendingUp, 
+  BarChart3, 
+  Database, 
+  FileSpreadsheet, 
+  Briefcase, 
+  Cpu, 
+  ArrowUpRight,
+  Sparkles,
+  Layers
+} from 'lucide-react';
 import { motion } from 'framer-motion';
+import { coreCapabilitiesRanked } from '../data/projectsData';
 
 export default function SkillsSection() {
-  const services = [
-    {
-      id: '01',
-      title: 'Data Cleaning & Exploratory Analysis',
-      icon: FileSpreadsheet,
-      desc: 'I clean, transform, and structure raw business datasets using Advanced Excel (VLOOKUP, INDEX/MATCH, Pivots) and Python to extract meaningful operational trends.',
-      highlight: 'Advanced Excel, Pivot Tables & EDA'
-    },
-    {
-      id: '02',
-      title: 'Interactive Dashboards & KPI Tracking',
-      icon: BarChart3,
-      desc: 'I build intuitive, interactive dashboards and executive scorecards in Power BI and Tableau that translate complex transaction records into real-time business visibility.',
-      highlight: 'Power BI (DAX), Tableau & Visuals'
-    },
-    {
-      id: '03',
-      title: 'SQL Analytics & Data Extraction',
-      icon: Database,
-      desc: 'I write multi-table joins, aggregations, and structured queries to extract, filter, and prepare relational business data for fast stakeholder reporting.',
-      highlight: 'Joins, Aggregations & Subqueries'
-    },
-    {
-      id: '04',
-      title: 'Business Requirements & Market Research',
-      icon: Briefcase,
-      desc: 'I translate stakeholder business problems into actionable requirements, evaluate market trends, and coordinate feature priorities using Agile sprint methods.',
-      highlight: 'Agile Frameworks & Competitor Analysis'
-    },
-  ];
+  const iconMap = {
+    '01': TrendingUp,
+    '02': BarChart3,
+    '03': Database,
+    '04': FileSpreadsheet,
+    '05': Briefcase,
+    '06': Cpu
+  };
 
   return (
-    <section id="services" className="py-12 sm:py-16 bg-[#F1F5F9]/60 dark:bg-[#0B0E17] text-slate-900 dark:text-white relative border-t border-slate-200 dark:border-[#1E2536] transition-colors duration-200">
+    <section id="capabilities" className="py-20 sm:py-24 bg-slate-50 dark:bg-[#0B101B] text-slate-900 dark:text-white relative border-t border-slate-200 dark:border-[#1E293B] transition-colors duration-200">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Centered Header */}
-        <div className="text-center max-w-2xl mx-auto mb-8 sm:mb-10">
-          <span className="font-mono text-xs font-bold text-emerald-600 dark:text-emerald-400 uppercase tracking-wider block mb-1.5">
-            Core Capabilities
-          </span>
-          <h2 className="font-grotesk font-extrabold text-3xl sm:text-4xl lg:text-5xl text-slate-900 dark:text-white tracking-tight mb-3">
+        <div className="text-center max-w-3xl mx-auto mb-14">
+          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-gold/10 border border-gold/30 text-gold-dark dark:text-gold text-xs font-mono font-semibold tracking-wider uppercase mb-3">
+            <Layers className="w-3.5 h-3.5" />
+            <span>Section 3 // Core Competencies Ranked</span>
+          </div>
+          <h2 className="font-grotesk font-extrabold text-3xl sm:text-4xl lg:text-5xl text-slate-900 dark:text-white tracking-tight">
             What I Bring to the Table
           </h2>
-          <p className="font-sans text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed font-normal">
-            Bridging business needs with data-driven insights through exploratory data analysis, SQL querying, KPI dashboarding, and Agile problem-solving.
+          <p className="mt-4 text-base sm:text-lg text-slate-600 dark:text-slate-300">
+            A ranked breakdown of core business analytics strengths, institutional finance tools, and practical execution deliverables.
           </p>
         </div>
 
-        {/* Wide Horizontal Service Cards */}
-        <div className="space-y-4 max-w-5xl mx-auto">
-          {services.map((service, idx) => {
-            const Icon = service.icon;
-            const targetId = 'work';
+        {/* 6 Ranked Capability Cards */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {coreCapabilitiesRanked.map((item, idx) => {
+            const Icon = iconMap[item.rank] || TrendingUp;
             return (
               <motion.div
-                key={service.id}
-                initial={{ opacity: 0, y: 20 }}
+                key={item.rank}
+                initial={{ opacity: 0, y: 15 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ duration: 0.4, delay: idx * 0.08 }}
-                onClick={() => {
-                  document.getElementById(targetId)?.scrollIntoView({ behavior: 'smooth' });
-                }}
-                role="button"
-                tabIndex={0}
-                onKeyDown={(e) => {
-                  if (e.key === 'Enter' || e.key === ' ') {
-                    document.getElementById(targetId)?.scrollIntoView({ behavior: 'smooth' });
-                  }
-                }}
-                className="group bg-white hover:bg-slate-50 dark:bg-[#111522] dark:hover:bg-[#161B2B] rounded-2xl sm:rounded-3xl border border-slate-200 dark:border-[#1E2536] hover:border-emerald-500/60 dark:hover:border-emerald-500/60 p-6 sm:p-8 transition-all duration-300 flex flex-col md:flex-row md:items-center justify-between gap-6 cursor-pointer shadow-xs hover:shadow-xl hover:shadow-emerald-950/20"
+                transition={{ duration: 0.35, delay: idx * 0.05 }}
+                className="bg-white dark:bg-[#101726] border border-slate-200 dark:border-[#202E46] rounded-2xl p-6 hover:border-gold/50 transition-all duration-300 flex flex-col justify-between group shadow-xs hover:shadow-lg"
               >
-                {/* Left: Icon & Service Title */}
-                <div className="flex items-center gap-5 min-w-[280px]">
-                  <div className="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-600 dark:bg-emerald-950/40 dark:text-emerald-400 flex items-center justify-center shrink-0 border border-emerald-200 dark:border-emerald-900/40 group-hover:bg-emerald-600 group-hover:text-white group-hover:border-emerald-600 transition-all shadow-xs">
-                    <Icon className="w-5 h-5" />
+                <div>
+                  {/* Top Rank Badge & Icon */}
+                  <div className="flex items-center justify-between pb-4 border-b border-slate-100 dark:border-[#1D2A40]">
+                    <div className="flex items-center gap-2.5">
+                      <span className="font-mono text-sm font-extrabold text-gold-dark dark:text-gold px-2.5 py-1 bg-gold/10 rounded-lg border border-gold/30">
+                        #{item.rank}
+                      </span>
+                      <span className="text-[11px] font-mono uppercase tracking-wider text-slate-500">
+                        {item.priority}
+                      </span>
+                    </div>
+
+                    <div className="w-9 h-9 rounded-xl bg-slate-100 dark:bg-[#182338] text-slate-700 dark:text-slate-300 group-hover:bg-navy group-hover:text-gold flex items-center justify-center transition-all">
+                      <Icon className="w-4 h-4" />
+                    </div>
                   </div>
-                  <div>
-                    <h3 className="font-grotesk font-bold text-lg sm:text-xl text-slate-900 dark:text-white group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors">
-                      {service.title}
-                    </h3>
-                    <span className="font-mono text-[11px] text-emerald-600 dark:text-emerald-400 font-medium">
-                      {service.highlight}
-                    </span>
+
+                  {/* Title & Tagline */}
+                  <h3 className="font-grotesk font-bold text-lg text-slate-900 dark:text-white mt-4 group-hover:text-gold-dark dark:group-hover:text-gold transition-colors">
+                    {item.title}
+                  </h3>
+                  <p className="text-xs text-slate-500 font-mono mt-1">
+                    {item.tagline}
+                  </p>
+
+                  {/* Description */}
+                  <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-3 leading-relaxed">
+                    {item.description}
+                  </p>
+
+                  {/* Tools Strip */}
+                  <div className="mt-4 pt-3 border-t border-slate-100 dark:border-[#1A2538] flex flex-wrap gap-1.5">
+                    {item.tools.map(tool => (
+                      <span key={tool} className="text-[11px] font-mono px-2 py-0.5 rounded bg-slate-100 dark:bg-[#161F33] text-slate-700 dark:text-slate-300 border border-slate-200/80 dark:border-slate-800">
+                        {tool}
+                      </span>
+                    ))}
                   </div>
                 </div>
 
-                {/* Center: Detailed Description */}
-                <p className="font-sans text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed max-w-lg font-normal">
-                  {service.desc}
-                </p>
-
-                {/* Right: Arrow Icon */}
-                <div className="shrink-0 flex items-center justify-end">
-                  <div className="w-10 h-10 rounded-full bg-slate-100 group-hover:bg-emerald-600 border border-slate-200 group-hover:border-emerald-600 flex items-center justify-center text-slate-500 group-hover:text-white dark:bg-[#0B0E17] dark:group-hover:bg-emerald-600 dark:border-[#1E2536] dark:group-hover:border-emerald-600 dark:text-slate-400 dark:group-hover:text-white transition-all shadow-xs">
-                    <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
-                  </div>
+                {/* Key Deliverables Tag */}
+                <div className="mt-6 pt-3 border-t border-slate-100 dark:border-[#1A2538] flex items-center justify-between text-[11px] font-mono text-slate-500">
+                  <span>Deliverables: {item.deliverables.slice(0, 2).join(', ')}</span>
+                  <ArrowUpRight className="w-3.5 h-3.5 text-slate-400 group-hover:text-gold transition-colors shrink-0" />
                 </div>
               </motion.div>
             );

@@ -1,31 +1,33 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { 
-  Search, 
-  FileText, 
-  Mail, 
+import {
+  Search,
+  FileText,
+  Mail,
   Phone,
-  Linkedin, 
-  Github, 
-  ArrowRight, 
-  Sparkles, 
-  BarChart2, 
-  Calculator, 
-  Compass, 
+  Linkedin,
+  Github,
+  ArrowRight,
+  Sparkles,
+  BarChart2,
+  TrendingUp,
+  Sliders,
+  Compass,
   X,
-  Code2
+  Code2,
+  Briefcase,
+  Layers
 } from 'lucide-react';
-import { projectsData } from '../data/projectsData';
+import { projectsData, bioData } from '../data/projectsData';
 
-export default function CommandPalette({ 
-  isOpen, 
-  onClose, 
-  onOpenResume, 
+export default function CommandPalette({
+  isOpen,
+  onClose,
+  onOpenResume,
   onSelectProject
 }) {
   const [query, setQuery] = useState('');
   const [selectedIndex, setSelectedIndex] = useState(0);
   const inputRef = useRef(null);
-  const listRef = useRef(null);
 
   useEffect(() => {
     if (isOpen) {
@@ -37,29 +39,59 @@ export default function CommandPalette({
 
   const navigationItems = [
     {
-      id: 'sec-work',
-      title: 'Explore Case Studies',
-      category: 'Navigation',
-      icon: BarChart2,
+      id: 'sec-quant',
+      title: 'Section 5: Financial & Quantitative Analysis (DCF / CCA / ARIMA)',
+      category: 'Quantitative Models',
+      icon: TrendingUp,
       action: () => {
-        document.getElementById('work')?.scrollIntoView({ behavior: 'smooth' });
+        document.getElementById('quant-analysis')?.scrollIntoView({ behavior: 'smooth' });
         onClose();
       }
     },
     {
-      id: 'sec-services',
-      title: 'Capabilities & Strategy Toolkit',
-      category: 'Navigation',
-      icon: Sparkles,
+      id: 'sec-lab',
+      title: 'Section 6: Interactive Analytics Lab (Simulators)',
+      category: 'Interactive Lab',
+      icon: Sliders,
       action: () => {
-        document.getElementById('services')?.scrollIntoView({ behavior: 'smooth' });
+        document.getElementById('analytics-lab')?.scrollIntoView({ behavior: 'smooth' });
+        onClose();
+      }
+    },
+    {
+      id: 'sec-projects',
+      title: 'Section 4: Filterable Featured Projects',
+      category: 'Case Studies',
+      icon: BarChart2,
+      action: () => {
+        document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' });
+        onClose();
+      }
+    },
+    {
+      id: 'sec-skills',
+      title: 'Section 7: Technical & Analytical Toolkit',
+      category: 'Skills',
+      icon: Code2,
+      action: () => {
+        document.getElementById('skills')?.scrollIntoView({ behavior: 'smooth' });
+        onClose();
+      }
+    },
+    {
+      id: 'sec-exp',
+      title: 'Section 8: Education, Experience & Leadership',
+      category: 'Background',
+      icon: Briefcase,
+      action: () => {
+        document.getElementById('experience')?.scrollIntoView({ behavior: 'smooth' });
         onClose();
       }
     },
     {
       id: 'sec-about',
-      title: 'Executive Profile & Story',
-      category: 'Navigation',
+      title: 'Section 2: Executive Profile & About Me',
+      category: 'Profile',
       icon: Compass,
       action: () => {
         document.getElementById('about')?.scrollIntoView({ behavior: 'smooth' });
@@ -67,9 +99,19 @@ export default function CommandPalette({
       }
     },
     {
+      id: 'sec-capabilities',
+      title: 'Section 3: What I Bring to the Table (Ranked 1–6)',
+      category: 'Competencies',
+      icon: Layers,
+      action: () => {
+        document.getElementById('capabilities')?.scrollIntoView({ behavior: 'smooth' });
+        onClose();
+      }
+    },
+    {
       id: 'sec-contact',
-      title: 'Get In Touch / Hire Tanu',
-      category: 'Navigation',
+      title: 'Section 9: Recruiter Connect & Contact',
+      category: 'Connect',
       icon: Mail,
       action: () => {
         document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
@@ -81,7 +123,7 @@ export default function CommandPalette({
   const actionItems = [
     {
       id: 'act-resume',
-      title: 'View & Download Resume PDF',
+      title: 'View & Download Verified Resume PDF',
       category: 'Quick Action',
       icon: FileText,
       badge: 'PDF',
@@ -92,23 +134,23 @@ export default function CommandPalette({
     },
     {
       id: 'act-email',
-      title: 'Email Tanu Chaudhary (ctanu608@gmail.com)',
+      title: `Email Tanu Chaudhary (${bioData.email})`,
       category: 'Quick Action',
       icon: Mail,
       badge: 'Direct',
       action: () => {
-        window.location.href = 'mailto:ctanu608@gmail.com?subject=Inquiry%20for%20Tanu%20Chaudhary';
+        window.location.href = `mailto:${bioData.email}?subject=Inquiry%20for%20Tanu%20Chaudhary`;
         onClose();
       }
     },
     {
       id: 'act-phone',
-      title: 'Call Tanu Chaudhary (+91 8931075330)',
+      title: `Call Tanu Chaudhary (${bioData.phone})`,
       category: 'Quick Action',
       icon: Phone,
       badge: 'Direct',
       action: () => {
-        window.location.href = 'tel:+918931075330';
+        window.location.href = `tel:${bioData.phone.replace(/\s+/g, '')}`;
         onClose();
       }
     },
@@ -119,7 +161,7 @@ export default function CommandPalette({
       icon: Linkedin,
       badge: 'External',
       action: () => {
-        window.open('https://www.linkedin.com/in/tanu-chaudhary-380863276', '_blank');
+        window.open(bioData.linkedin, '_blank');
         onClose();
       }
     },
@@ -130,7 +172,7 @@ export default function CommandPalette({
       icon: Github,
       badge: 'External',
       action: () => {
-        window.open('https://github.com/Tanu019', '_blank');
+        window.open(bioData.github, '_blank');
         onClose();
       }
     }
@@ -138,8 +180,8 @@ export default function CommandPalette({
 
   const projectItems = projectsData.map((p) => ({
     id: `proj-${p.id}`,
-    title: `${p.title} — ${p.subtitle}`,
-    category: 'Case Studies',
+    title: `${p.title} — ${p.subtitle || p.shortDesc}`,
+    category: p.category || 'Case Studies',
     icon: Code2,
     badge: p.tools.slice(0, 2).join(', '),
     action: () => {
@@ -148,7 +190,7 @@ export default function CommandPalette({
     }
   }));
 
-  const allItems = [...projectItems, ...actionItems, ...navigationItems];
+  const allItems = [...projectItems, ...navigationItems, ...actionItems];
 
   const filteredItems = allItems.filter((item) => {
     const q = query.toLowerCase().trim();
@@ -184,101 +226,79 @@ export default function CommandPalette({
   if (!isOpen) return null;
 
   return (
-    <div 
-      className="fixed inset-0 z-50 flex items-start justify-center pt-16 sm:pt-24 px-4 bg-slate-950/60 dark:bg-slate-950/85 backdrop-blur-md animate-fadeIn"
+    <div
+      className="fixed inset-0 z-50 flex items-start justify-center pt-16 sm:pt-24 px-4 bg-slate-950/70 dark:bg-slate-950/85 backdrop-blur-md animate-fadeIn"
       onClick={onClose}
     >
-      <div 
-        className="w-full max-w-2xl bg-white dark:bg-[#111923] text-slate-900 dark:text-white rounded-2xl border border-slate-200 dark:border-[#223245] shadow-2xl overflow-hidden flex flex-col max-h-[80vh] transition-colors"
+      <div
+        className="w-full max-w-2xl bg-white dark:bg-[#101726] text-slate-900 dark:text-white rounded-2xl border border-slate-200 dark:border-[#223049] shadow-2xl overflow-hidden flex flex-col max-h-[80vh] transition-colors"
         onClick={(e) => e.stopPropagation()}
         onKeyDown={handleKeyDown}
       >
         {/* Search Header */}
-        <div className="flex items-center gap-3 px-5 py-4 border-b border-slate-200 dark:border-[#223245] bg-slate-50 dark:bg-[#0A0F16]">
-          <Search className="w-5 h-5 text-emerald-600 dark:text-emerald-400" />
+        <div className="flex items-center gap-3 px-5 py-4 border-b border-slate-200 dark:border-[#223049] bg-slate-50 dark:bg-[#0B101B]">
+          <Search className="w-5 h-5 text-gold" />
           <input
             ref={inputRef}
             type="text"
-            placeholder="Type a command, project name, tool (SQL, Tableau, DCF)..."
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            className="flex-1 bg-transparent border-none outline-none font-sans text-base font-semibold text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500"
+            placeholder="Type a project, model, skill, or section (e.g. DCF, ARIMA, SQL, Power BI)..."
+            className="w-full bg-transparent text-sm text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none"
           />
-          <div className="flex items-center gap-1.5">
-            <kbd className="hidden sm:inline-block font-mono text-xs font-bold px-2 py-0.5 rounded bg-slate-200 dark:bg-[#182332] text-slate-700 dark:text-emerald-300 border border-slate-300 dark:border-[#223245]">
-              ESC
-            </kbd>
-            <button 
-              onClick={onClose}
-              className="p-1 rounded-md text-slate-400 hover:text-slate-700 dark:hover:text-white transition-colors"
+          {query && (
+            <button
+              onClick={() => setQuery('')}
+              className="p-1 rounded text-slate-400 hover:text-slate-600 dark:hover:text-white"
             >
-              <X className="w-5 h-5" />
+              <X className="w-4 h-4" />
             </button>
-          </div>
+          )}
+          <kbd className="hidden sm:inline-block px-2 py-0.5 text-[10px] font-mono bg-slate-200 dark:bg-[#1A253A] text-slate-600 dark:text-slate-300 rounded border border-slate-300 dark:border-slate-700">
+            ESC
+          </kbd>
         </div>
 
         {/* Results List */}
-        <div ref={listRef} className="overflow-y-auto p-3 space-y-1 bg-white dark:bg-[#111923]">
+        <div className="overflow-y-auto p-2 divide-y divide-slate-100 dark:divide-[#1C273C] max-h-[55vh]">
           {filteredItems.length === 0 ? (
-            <div className="py-12 text-center">
-              <Sparkles className="w-8 h-8 text-emerald-500 dark:text-emerald-400 mx-auto mb-2" />
-              <p className="font-grotesk font-bold text-lg text-slate-900 dark:text-white">
-                No matching actions found
-              </p>
-              <p className="font-sans text-xs text-slate-500 dark:text-slate-400 mt-1">
-                Try searching for "Cancer Sakhi", "DCF Model", "Swiftkart", "Career Intelligence", or "Resume"
-              </p>
+            <div className="p-8 text-center text-slate-400 text-sm">
+              No matching models, projects, or commands found for "{query}".
             </div>
           ) : (
             filteredItems.map((item, idx) => {
               const Icon = item.icon;
-              const isSelected = idx === selectedIndex;
+              const isSelected = selectedIndex === idx;
               return (
                 <div
                   key={item.id}
-                  onClick={() => item.action()}
+                  onClick={item.action}
                   onMouseEnter={() => setSelectedIndex(idx)}
-                  className={`flex items-center justify-between px-4 py-3 rounded-xl cursor-pointer transition-all duration-150 ${
-                    isSelected
-                      ? 'bg-emerald-600 text-white shadow-md shadow-emerald-600/30 font-bold'
-                      : 'hover:bg-slate-100 dark:hover:bg-[#182332] text-slate-700 dark:text-slate-200'
-                  }`}
+                  className={`flex items-center justify-between p-3 rounded-xl cursor-pointer transition-all ${isSelected
+                      ? 'bg-navy text-white shadow-xs'
+                      : 'hover:bg-slate-50 dark:hover:bg-[#151F33] text-slate-700 dark:text-slate-200'
+                    }`}
                 >
-                  <div className="flex items-center gap-3 min-w-0">
-                    <div className={`p-2 rounded-lg ${
-                      isSelected 
-                        ? 'bg-white/20 text-white' 
-                        : 'bg-slate-100 dark:bg-[#0A0F16] text-emerald-600 dark:text-emerald-400 border border-slate-200 dark:border-[#223245]'
-                    }`}>
+                  <div className="flex items-center gap-3 overflow-hidden">
+                    <div className={`p-2 rounded-lg shrink-0 ${isSelected ? 'bg-gold text-slate-950' : 'bg-slate-100 dark:bg-[#162136] text-gold'}`}>
                       <Icon className="w-4 h-4" />
                     </div>
                     <div className="truncate">
-                      <span className={`font-grotesk font-bold text-sm block truncate ${
-                        isSelected ? 'text-white' : 'text-slate-900 dark:text-white'
-                      }`}>
-                        {item.title}
-                      </span>
-                      <span className={`font-sans text-[11px] font-semibold tracking-wide block ${
-                        isSelected ? 'text-emerald-100' : 'text-slate-500 dark:text-slate-400'
-                      }`}>
+                      <div className="text-xs sm:text-sm font-medium truncate">{item.title}</div>
+                      <div className={`text-[10px] font-mono ${isSelected ? 'text-slate-300' : 'text-slate-400'}`}>
                         {item.category}
-                      </span>
+                      </div>
                     </div>
                   </div>
 
-                  <div className="flex items-center gap-2 shrink-0 ml-3">
+                  <div className="flex items-center gap-2 shrink-0">
                     {item.badge && (
-                      <span className={`font-mono text-[11px] font-semibold px-2 py-0.5 rounded border ${
-                        isSelected 
-                          ? 'bg-white/20 text-white border-white/30' 
-                          : 'bg-slate-100 dark:bg-[#0A0F16] text-emerald-700 dark:text-emerald-300 border-slate-200 dark:border-[#223245]'
-                      }`}>
+                      <span className={`text-[10px] font-mono px-2 py-0.5 rounded ${isSelected ? 'bg-white/10 text-white' : 'bg-slate-100 dark:bg-[#182338] text-slate-500'
+                        }`}>
                         {item.badge}
                       </span>
                     )}
-                    <ArrowRight className={`w-4 h-4 ${
-                      isSelected ? 'text-white translate-x-0.5' : 'text-slate-400 opacity-0 group-hover:opacity-100'
-                    } transition-all`} />
+                    <ArrowRight className={`w-3.5 h-3.5 ${isSelected ? 'text-gold' : 'text-slate-400'}`} />
                   </div>
                 </div>
               );
@@ -286,16 +306,12 @@ export default function CommandPalette({
           )}
         </div>
 
-        {/* Footer shortcuts helper */}
-        <div className="px-5 py-3 bg-slate-50 dark:bg-[#0A0F16] border-t border-slate-200 dark:border-[#223245] flex items-center justify-between text-xs font-mono font-medium text-slate-500 dark:text-slate-400">
-          <div className="flex items-center gap-3">
-            <span><kbd className="px-1.5 py-0.5 bg-slate-200 dark:bg-[#182332] text-slate-700 dark:text-slate-300 rounded border border-slate-300 dark:border-[#223245]">↑</kbd> <kbd className="px-1.5 py-0.5 bg-slate-200 dark:bg-[#182332] text-slate-700 dark:text-slate-300 rounded border border-slate-300 dark:border-[#223245]">↓</kbd> navigate</span>
-            <span><kbd className="px-1.5 py-0.5 bg-slate-200 dark:bg-[#182332] text-slate-700 dark:text-slate-300 rounded border border-slate-300 dark:border-[#223245]">↵</kbd> select</span>
-          </div>
-          <span className="text-emerald-600 dark:text-emerald-400 font-semibold font-sans">Tanu Chaudhary Portfolio</span>
+        {/* Footer shortcuts */}
+        <div className="px-5 py-2.5 bg-slate-50 dark:bg-[#0B101B] border-t border-slate-200 dark:border-[#223049] flex items-center justify-between text-[11px] font-mono text-slate-500">
+          <span>Navigate with ↑ ↓ and Press ↵ to Select</span>
+          <span>{filteredItems.length} results</span>
         </div>
       </div>
     </div>
   );
 }
-
