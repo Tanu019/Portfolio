@@ -67,26 +67,63 @@ export default function FinancialQuantSection() {
   };
 
   return (
-    <section id="quant-analysis" className="py-24 bg-white dark:bg-[#080B11] text-slate-900 dark:text-white relative border-t border-slate-200 dark:border-[#1E293B]">
-      {/* Subtle background ambient styling */}
+    <section id="financial-models" className="py-20 sm:py-24 bg-white dark:bg-[#080B11] text-slate-900 dark:text-white relative border-t border-slate-200 dark:border-[#1E293B] transition-colors duration-200">
+      {/* Background glow */}
       <div className="absolute inset-0 pointer-events-none opacity-40 dark:opacity-20 overflow-hidden">
         <div className="absolute top-10 right-10 w-96 h-96 bg-gold/10 rounded-full blur-3xl" />
         <div className="absolute bottom-10 left-10 w-96 h-96 bg-navy/20 rounded-full blur-3xl" />
       </div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        
         {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-14">
-          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-gold/10 border border-gold/30 text-gold-dark dark:text-gold text-xs font-mono font-semibold tracking-wider uppercase mb-3">
+        <div className="text-center max-w-3xl mx-auto mb-12">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-gold/10 border border-gold/30 text-gold-dark dark:text-gold text-xs font-mono font-semibold tracking-wider uppercase mb-3">
             <TrendingUp className="w-3.5 h-3.5" />
-            <span>Section 5 // Core Quantitative Models</span>
+            <span>Flagship Financial Modeling</span>
           </div>
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-grotesk font-extrabold tracking-tight text-slate-900 dark:text-white">
-            Financial & Quantitative Analysis
+            Institutional Financial Models
           </h2>
           <p className="mt-4 text-base sm:text-lg text-slate-600 dark:text-slate-300">
-            Institutional-grade financial modeling, relative valuation benchmarking, and econometric time-series forecasting built on verified datasets.
+            Three comprehensive corporate valuation models built from verified transactional and market datasets. Download the real Excel workbooks below.
           </p>
+        </div>
+
+        {/* 3 Executive Metric Callouts */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-10">
+          <div className="p-4 sm:p-5 rounded-2xl bg-slate-50 dark:bg-[#101726] border border-slate-200/90 dark:border-[#202E46] flex flex-col justify-between">
+            <div>
+              <span className="text-[11px] font-mono uppercase tracking-wider text-slate-500">Model 01 // Unlisted Tech</span>
+              <h4 className="font-grotesk font-bold text-base text-slate-900 dark:text-white mt-1">Zepto 5-Year DCF Model</h4>
+            </div>
+            <div className="mt-3 flex items-baseline justify-between border-t border-slate-200/60 dark:border-slate-800 pt-2.5">
+              <span className="font-mono font-extrabold text-2xl text-gold-dark dark:text-gold">$4.8B EV</span>
+              <span className="text-xs font-mono text-slate-500">WACC 13.2% | g 5.5%</span>
+            </div>
+          </div>
+
+          <div className="p-4 sm:p-5 rounded-2xl bg-slate-50 dark:bg-[#101726] border border-slate-200/90 dark:border-[#202E46] flex flex-col justify-between">
+            <div>
+              <span className="text-[11px] font-mono uppercase tracking-wider text-slate-500">Model 02 // Pharma Peers</span>
+              <h4 className="font-grotesk font-bold text-base text-slate-900 dark:text-white mt-1">Cipla Relative CCA Benchmarking</h4>
+            </div>
+            <div className="mt-3 flex items-baseline justify-between border-t border-slate-200/60 dark:border-slate-800 pt-2.5">
+              <span className="font-mono font-extrabold text-2xl text-emerald-600 dark:text-emerald-400">₹2,548.67</span>
+              <span className="text-xs font-mono text-emerald-600 dark:text-emerald-400 font-semibold">+75.5% Upside</span>
+            </div>
+          </div>
+
+          <div className="p-4 sm:p-5 rounded-2xl bg-slate-50 dark:bg-[#101726] border border-slate-200/90 dark:border-[#202E46] flex flex-col justify-between">
+            <div>
+              <span className="text-[11px] font-mono uppercase tracking-wider text-slate-500">Model 03 // Econometric Forecasting</span>
+              <h4 className="font-grotesk font-bold text-base text-slate-900 dark:text-white mt-1">ARIMA(1,1,1) & ADF Stationarity</h4>
+            </div>
+            <div className="mt-3 flex items-baseline justify-between border-t border-slate-200/60 dark:border-slate-800 pt-2.5">
+              <span className="font-mono font-extrabold text-2xl text-navy dark:text-blue-400">R² = 0.994</span>
+              <span className="text-xs font-mono text-slate-500">1,235 Daily Obs | p &lt; 0.05</span>
+            </div>
+          </div>
         </div>
 
         {/* Tab Switcher */}
@@ -100,7 +137,7 @@ export default function FinancialQuantSection() {
             }`}
           >
             <DollarSign className="w-4 h-4 text-gold" />
-            <span>A. Zepto 5-Year DCF Valuation</span>
+            <span className="font-grotesk font-bold">01 // Zepto DCF Valuation</span>
           </button>
 
           <button
@@ -112,7 +149,7 @@ export default function FinancialQuantSection() {
             }`}
           >
             <BarChart3 className="w-4 h-4 text-gold" />
-            <span>B. Cipla Comparable Company Analysis (CCA)</span>
+            <span className="font-grotesk font-bold">02 // Cipla Relative Comps (CCA)</span>
           </button>
 
           <button
@@ -124,178 +161,127 @@ export default function FinancialQuantSection() {
             }`}
           >
             <LineChart className="w-4 h-4 text-gold" />
-            <span>C. ARIMA Time-Series & ADF Stationarity</span>
+            <span className="font-grotesk font-bold">03 // ARIMA Econometric Model</span>
           </button>
         </div>
 
         {/* Tab Content Display */}
-        <AnimatePresence mode="wait">
-          {/* TAB 1: ZEPTO DCF VALUATION */}
-          {activeTab === 'dcf' && (
-            <motion.div
-              key="dcf"
-              initial={{ opacity: 0, y: 15 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -15 }}
-              transition={{ duration: 0.25 }}
-              className="space-y-8"
-            >
-              {/* Header Card */}
-              <div className="bg-[#FAF8F5] dark:bg-[#0F1523] border border-slate-200 dark:border-[#223049] rounded-2xl p-6 sm:p-8">
-                <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 pb-6 border-b border-slate-200 dark:border-[#223049]">
+        <div className="bg-slate-50 dark:bg-[#101726] border border-slate-200/90 dark:border-[#202E46] rounded-3xl p-6 sm:p-8 lg:p-10 shadow-xl">
+          <AnimatePresence mode="wait">
+            
+            {/* TAB 1: ZEPTO DCF VALUATION */}
+            {activeTab === 'dcf' && (
+              <motion.div
+                key="dcf"
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -10 }}
+                transition={{ duration: 0.25 }}
+                className="space-y-8"
+              >
+                <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 pb-6 border-b border-slate-200 dark:border-[#202E46]">
                   <div>
-                    <div className="flex items-center gap-2">
-                      <span className="px-2.5 py-0.5 rounded text-xs font-mono font-bold uppercase bg-burgundy/10 text-burgundy dark:bg-burgundy/30 dark:text-[#EFA4AD]">
-                        Discounted Cash Flow Framework
-                      </span>
-                      <span className="text-xs text-slate-500 font-mono">Currency: INR Crores (₹ Cr)</span>
-                    </div>
-                    <h3 className="text-2xl sm:text-3xl font-grotesk font-bold mt-2 text-slate-900 dark:text-white">
-                      Zepto 5-Year DCF Valuation & Unit Economics
+                    <span className="text-xs font-mono font-bold text-gold-dark dark:text-gold uppercase tracking-wider">
+                      Quick-Commerce Unit Economics & DCF Model
+                    </span>
+                    <h3 className="text-2xl sm:text-3xl font-grotesk font-extrabold text-slate-900 dark:text-white mt-1">
+                      Zepto 5-Year Unlevered Cash Flow & Valuation
                     </h3>
-                    <p className="mt-2 text-slate-600 dark:text-slate-300 max-w-3xl text-sm sm:text-base">
-                      A rigorous 5-year financial model examining dark store throughput, delivery rider logistics, average order value expansion, and terminal multiple sensitivity across WACC and terminal growth rates.
+                    <p className="text-sm text-slate-600 dark:text-slate-300 mt-2 max-w-2xl">
+                      Modeled dark store density expansion from 280 to 850 hubs, driving contribution margin profitability from -₹72.5 Cr to +₹186.2 Cr UFCF.
                     </p>
                   </div>
 
                   <a
                     href="/downloads/DCF_Model_Unlisted_Company.xlsx"
-                    download="DCF_Model_Unlisted_Company.xlsx"
-                    className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-gold hover:bg-gold-dark text-slate-950 font-bold text-sm shadow-md transition-all shrink-0 self-start lg:self-center"
+                    download
+                    className="inline-flex items-center gap-2.5 px-6 py-3.5 bg-gold hover:bg-gold-dark text-slate-950 font-sans font-bold text-sm rounded-xl shadow-md transition-all shrink-0 hover:scale-105"
                   >
-                    <FileSpreadsheet className="w-4 h-4" />
-                    <span>Download Model (.xlsx)</span>
+                    <Download className="w-4 h-4 text-slate-950" />
+                    <span>Download DCF Model (.xlsx)</span>
                   </a>
                 </div>
 
-                {/* Key Financial Assumptions Strip */}
-                <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-6">
-                  <div className="p-4 rounded-xl bg-white dark:bg-[#161F33] border border-slate-200 dark:border-[#2A3B59]">
-                    <div className="text-xs font-mono text-slate-500 dark:text-slate-400">Terminal Growth (g)</div>
-                    <div className="text-xl sm:text-2xl font-bold font-mono text-gold-dark dark:text-gold mt-1">5.5%</div>
-                    <div className="text-xs text-slate-500 mt-0.5">Quick-Commerce CAGR</div>
-                  </div>
-                  <div className="p-4 rounded-xl bg-white dark:bg-[#161F33] border border-slate-200 dark:border-[#2A3B59]">
-                    <div className="text-xs font-mono text-slate-500 dark:text-slate-400">WACC Benchmark</div>
-                    <div className="text-xl sm:text-2xl font-bold font-mono text-gold-dark dark:text-gold mt-1">13.2%</div>
-                    <div className="text-xs text-slate-500 mt-0.5">Emerging market risk adj.</div>
-                  </div>
-                  <div className="p-4 rounded-xl bg-white dark:bg-[#161F33] border border-slate-200 dark:border-[#2A3B59]">
-                    <div className="text-xs font-mono text-slate-500 dark:text-slate-400">Dark Store Count</div>
-                    <div className="text-xl sm:text-2xl font-bold font-mono text-slate-900 dark:text-white mt-1">280 → 850</div>
-                    <div className="text-xs text-slate-500 mt-0.5">Network expansion (FY25-29)</div>
-                  </div>
-                  <div className="p-4 rounded-xl bg-white dark:bg-[#161F33] border border-slate-200 dark:border-[#2A3B59]">
-                    <div className="text-xs font-mono text-slate-500 dark:text-slate-400">EBITDA Breakeven</div>
-                    <div className="text-xl sm:text-2xl font-bold font-mono text-emerald-600 dark:text-emerald-400 mt-1">Year 3</div>
-                    <div className="text-xs text-slate-500 mt-0.5">+₹45 Cr operating profit</div>
-                  </div>
-                </div>
-
-                {/* 5-Year Projection Line Items Table */}
-                <div className="mt-8 overflow-x-auto">
-                  <div className="text-sm font-bold font-mono uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-3 flex items-center gap-2">
-                    <Activity className="w-4 h-4 text-gold" />
-                    <span>5-Year Operational & Cash Flow Forecast (INR Crores)</span>
-                  </div>
-                  <table className="w-full text-left text-xs sm:text-sm border-collapse min-w-[650px]">
-                    <thead>
-                      <tr className="border-b border-slate-200 dark:border-[#243450] text-slate-500 dark:text-slate-400 font-mono text-xs">
-                        <th className="py-2.5 px-3">Metric / Line Item</th>
-                        {dcfYears.map(y => (
-                          <th key={y.year} className="py-2.5 px-3 text-right">{y.year}</th>
-                        ))}
-                      </tr>
-                    </thead>
-                    <tbody className="divide-y divide-slate-100 dark:divide-[#1C283E]">
-                      <tr>
-                        <td className="py-2.5 px-3 font-medium text-slate-700 dark:text-slate-300">Active Dark Stores</td>
-                        {dcfYears.map(y => <td key={y.year} className="py-2.5 px-3 text-right font-mono">{y.darkStores}</td>)}
-                      </tr>
-                      <tr>
-                        <td className="py-2.5 px-3 font-medium text-slate-700 dark:text-slate-300">Daily Orders / Store</td>
-                        {dcfYears.map(y => <td key={y.year} className="py-2.5 px-3 text-right font-mono">{y.dailyOrders}</td>)}
-                      </tr>
-                      <tr>
-                        <td className="py-2.5 px-3 font-medium text-slate-700 dark:text-slate-300">Average Order Value (₹)</td>
-                        {dcfYears.map(y => <td key={y.year} className="py-2.5 px-3 text-right font-mono">₹{y.aov}</td>)}
-                      </tr>
-                      <tr className="bg-slate-50/70 dark:bg-[#121A2B]/60 font-semibold">
-                        <td className="py-2.5 px-3 text-slate-900 dark:text-white">Gross Merchandise Value (GMV)</td>
-                        {dcfYears.map(y => <td key={y.year} className="py-2.5 px-3 text-right font-mono">₹{y.gmv.toFixed(1)}</td>)}
-                      </tr>
-                      <tr>
-                        <td className="py-2.5 px-3 font-medium text-slate-700 dark:text-slate-300">Gross Revenue (Net of Discounts)</td>
-                        {dcfYears.map(y => <td key={y.year} className="py-2.5 px-3 text-right font-mono text-gold-dark dark:text-gold font-semibold">₹{y.grossRev.toFixed(1)}</td>)}
-                      </tr>
-                      <tr>
-                        <td className="py-2.5 px-3 font-medium text-slate-700 dark:text-slate-300">COGS (Direct Product Cost)</td>
-                        {dcfYears.map(y => <td key={y.year} className="py-2.5 px-3 text-right font-mono text-slate-500">₹{y.cogs.toFixed(1)}</td>)}
-                      </tr>
-                      <tr className="bg-slate-50/70 dark:bg-[#121A2B]/60 font-semibold">
-                        <td className="py-2.5 px-3 text-slate-900 dark:text-white">Operating EBITDA</td>
-                        {dcfYears.map(y => (
-                          <td key={y.year} className={`py-2.5 px-3 text-right font-mono ${y.ebitda >= 0 ? 'text-emerald-600 dark:text-emerald-400 font-bold' : 'text-slate-500'}`}>
-                            {y.ebitda >= 0 ? `+₹${y.ebitda.toFixed(1)}` : `₹${y.ebitda.toFixed(1)}`}
-                          </td>
-                        ))}
-                      </tr>
-                      <tr>
-                        <td className="py-2.5 px-3 font-medium text-slate-700 dark:text-slate-300">Capex (Hub Equipment & Tech)</td>
-                        {dcfYears.map(y => <td key={y.year} className="py-2.5 px-3 text-right font-mono text-slate-500">₹{y.capex.toFixed(1)}</td>)}
-                      </tr>
-                      <tr className="bg-gold/10 font-bold border-t border-gold/30">
-                        <td className="py-2.5 px-3 text-slate-950 dark:text-white font-mono">Unlevered Free Cash Flow (UFCF)</td>
-                        {dcfYears.map(y => (
-                          <td key={y.year} className={`py-2.5 px-3 text-right font-mono ${y.ufcf >= 0 ? 'text-emerald-700 dark:text-emerald-300 font-bold' : 'text-slate-600 dark:text-slate-400'}`}>
-                            {y.ufcf >= 0 ? `+₹${y.ufcf.toFixed(1)}` : `₹${y.ufcf.toFixed(1)}`}
-                          </td>
-                        ))}
-                      </tr>
-                    </tbody>
-                  </table>
-                </div>
-
-                {/* 2D SENSITIVITY MATRIX */}
-                <div className="mt-10 pt-8 border-t border-slate-200 dark:border-[#223049]">
-                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
-                    <div>
-                      <h4 className="font-grotesk font-bold text-lg text-slate-900 dark:text-white flex items-center gap-2">
-                        <Target className="w-4 h-4 text-gold" />
-                        <span>2D Sensitivity Matrix: Enterprise Value ($B)</span>
-                      </h4>
-                      <p className="text-xs text-slate-500 mt-1">
-                        Stress-testing Enterprise Value across variations in WACC (11.5% – 14.5%) vs Terminal Growth Rate g (4.0% – 6.0%).
-                      </p>
-                    </div>
-                    <span className="text-xs font-mono px-3 py-1 bg-gold/10 text-gold-dark dark:text-gold rounded border border-gold/30 self-start sm:self-auto">
-                      Base Case: WACC 13.2% / g 5.5% = $4.8B
-                    </span>
-                  </div>
-
-                  <div className="overflow-x-auto">
-                    <table className="w-full text-center text-xs sm:text-sm border-collapse font-mono min-w-[600px]">
-                      <thead>
-                        <tr className="bg-slate-100 dark:bg-[#161F33] text-slate-600 dark:text-slate-300">
-                          <th className="py-2.5 px-3 text-left">WACC \ g</th>
-                          <th className="py-2.5 px-3">4.0% (Bear)</th>
-                          <th className="py-2.5 px-3">4.5% (Cons.)</th>
-                          <th className="py-2.5 px-3">5.0% (Base)</th>
-                          <th className="py-2.5 px-3 text-gold-dark dark:text-gold font-bold">5.5% (Target)</th>
-                          <th className="py-2.5 px-3">6.0% (Bull)</th>
+                {/* 5-Year Forecast Exhibit */}
+                <div>
+                  <h4 className="text-sm font-mono uppercase tracking-wider text-slate-500 mb-3 flex items-center gap-2">
+                    <FileSpreadsheet className="w-4 h-4 text-gold" />
+                    <span>5-Year Operating Model & UFCF Forecast (₹ in Crores)</span>
+                  </h4>
+                  <div className="overflow-x-auto rounded-xl border border-slate-200 dark:border-[#1E293B]">
+                    <table className="w-full text-left text-xs sm:text-sm font-mono">
+                      <thead className="bg-slate-100 dark:bg-[#161F33] text-slate-700 dark:text-slate-300 border-b border-slate-200 dark:border-[#1E293B]">
+                        <tr>
+                          <th className="py-3 px-4">Financial Metric</th>
+                          {dcfYears.map(y => (
+                            <th key={y.year} className="py-3 px-4 text-right">{y.year}</th>
+                          ))}
                         </tr>
                       </thead>
-                      <tbody className="divide-y divide-slate-100 dark:divide-[#1C283E]">
-                        {sensitivityMatrix.map((row, idx) => (
-                          <tr key={idx} className={row.isBase ? 'bg-gold/15 dark:bg-gold/20 font-bold border-y-2 border-gold/40' : 'hover:bg-slate-50 dark:hover:bg-[#131B2D]'}>
-                            <td className="py-2.5 px-3 text-left font-sans font-medium text-slate-800 dark:text-slate-200">
-                              {row.wacc} {row.isBase && <span className="text-gold font-bold ml-1">★</span>}
+                      <tbody className="divide-y divide-slate-200/80 dark:divide-slate-800">
+                        <tr>
+                          <td className="py-2.5 px-4 font-semibold text-slate-900 dark:text-white">Active Dark Stores</td>
+                          {dcfYears.map(y => <td key={y.year} className="py-2.5 px-4 text-right">{y.darkStores}</td>)}
+                        </tr>
+                        <tr>
+                          <td className="py-2.5 px-4 font-semibold text-slate-900 dark:text-white">Daily Orders / Store</td>
+                          {dcfYears.map(y => <td key={y.year} className="py-2.5 px-4 text-right">{y.dailyOrders}</td>)}
+                        </tr>
+                        <tr>
+                          <td className="py-2.5 px-4 font-semibold text-slate-900 dark:text-white">Gross Revenue (₹ Cr)</td>
+                          {dcfYears.map(y => <td key={y.year} className="py-2.5 px-4 text-right font-medium text-slate-800 dark:text-slate-200">₹{y.grossRev.toFixed(1)}</td>)}
+                        </tr>
+                        <tr>
+                          <td className="py-2.5 px-4 font-semibold text-slate-900 dark:text-white">EBITDA (₹ Cr)</td>
+                          {dcfYears.map(y => (
+                            <td key={y.year} className={`py-2.5 px-4 text-right font-medium ${y.ebitda >= 0 ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-500'}`}>
+                              ₹{y.ebitda.toFixed(1)}
                             </td>
-                            <td className="py-2.5 px-3">{row.g40}</td>
-                            <td className="py-2.5 px-3">{row.g45}</td>
-                            <td className="py-2.5 px-3">{row.g50}</td>
-                            <td className="py-2.5 px-3 text-gold-dark dark:text-gold font-bold">{row.g55}</td>
-                            <td className="py-2.5 px-3">{row.g60}</td>
+                          ))}
+                        </tr>
+                        <tr className="bg-gold/5 dark:bg-gold/5 font-bold">
+                          <td className="py-3 px-4 text-gold-dark dark:text-gold">Unlevered Free Cash Flow (UFCF)</td>
+                          {dcfYears.map(y => (
+                            <td key={y.year} className={`py-3 px-4 text-right ${y.ufcf >= 0 ? 'text-emerald-600 dark:text-emerald-400 font-bold' : 'text-rose-500'}`}>
+                              ₹{y.ufcf.toFixed(1)}
+                            </td>
+                          ))}
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+
+                {/* 2D Sensitivity Matrix */}
+                <div className="pt-4">
+                  <div className="flex items-center justify-between mb-3">
+                    <h4 className="text-sm font-mono uppercase tracking-wider text-slate-500 flex items-center gap-2">
+                      <Layers className="w-4 h-4 text-gold" />
+                      <span>2D Valuation Sensitivity Matrix: WACC vs. Terminal Growth Rate (g)</span>
+                    </h4>
+                    <span className="text-xs font-mono text-gold-dark dark:text-gold font-bold">Base Case: WACC 13.2%, g 5.5% ➔ $4.8B EV</span>
+                  </div>
+                  <div className="overflow-x-auto rounded-xl border border-slate-200 dark:border-[#1E293B]">
+                    <table className="w-full text-center text-xs sm:text-sm font-mono">
+                      <thead className="bg-slate-100 dark:bg-[#161F33] text-slate-700 dark:text-slate-300 border-b border-slate-200 dark:border-[#1E293B]">
+                        <tr>
+                          <th className="py-3 px-4 text-left">WACC \ Terminal Growth (g)</th>
+                          <th className="py-3 px-4">4.0%</th>
+                          <th className="py-3 px-4">4.5%</th>
+                          <th className="py-3 px-4">5.0%</th>
+                          <th className="py-3 px-4 bg-gold/10 text-gold-dark dark:text-gold font-bold">5.5% (Base)</th>
+                          <th className="py-3 px-4">6.0%</th>
+                        </tr>
+                      </thead>
+                      <tbody className="divide-y divide-slate-200/80 dark:divide-slate-800">
+                        {sensitivityMatrix.map((row, idx) => (
+                          <tr key={idx} className={row.isBase ? 'bg-gold/10 font-bold' : ''}>
+                            <td className="py-2.5 px-4 text-left font-medium text-slate-900 dark:text-white">{row.wacc}</td>
+                            <td className="py-2.5 px-4">{row.g40}</td>
+                            <td className="py-2.5 px-4">{row.g45}</td>
+                            <td className="py-2.5 px-4">{row.g50}</td>
+                            <td className={`py-2.5 px-4 ${row.isBase ? 'text-gold-dark dark:text-gold font-extrabold text-base' : 'font-semibold'}`}>{row.g55}</td>
+                            <td className="py-2.5 px-4">{row.g60}</td>
                           </tr>
                         ))}
                       </tbody>
@@ -303,175 +289,79 @@ export default function FinancialQuantSection() {
                   </div>
                 </div>
 
-                {/* Key Insights Bullet Cards */}
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mt-8 pt-6 border-t border-slate-200 dark:border-[#223049]">
-                  <div className="p-4 rounded-xl bg-white dark:bg-[#131B2C] border border-slate-200 dark:border-[#1E2B42]">
-                    <div className="font-bold text-sm text-slate-900 dark:text-white flex items-center gap-1.5">
-                      <CheckCircle2 className="w-4 h-4 text-emerald-500" />
-                      <span>Unit Economics Inflection</span>
-                    </div>
-                    <p className="text-xs text-slate-600 dark:text-slate-300 mt-2 leading-relaxed">
-                      Hub breakeven occurs at ~1,150 daily orders with minimum ₹420 AOV. Rider utilization hits peak efficiency at 3.2 drop-offs/hour.
-                    </p>
-                  </div>
-
-                  <div className="p-4 rounded-xl bg-white dark:bg-[#131B2C] border border-slate-200 dark:border-[#1E2B42]">
-                    <div className="font-bold text-sm text-slate-900 dark:text-white flex items-center gap-1.5">
-                      <CheckCircle2 className="w-4 h-4 text-gold" />
-                      <span>Advertising & Private Label</span>
-                    </div>
-                    <p className="text-xs text-slate-600 dark:text-slate-300 mt-2 leading-relaxed">
-                      High-margin retail media networks (sponsored search) and private-label D2C lines account for 60% of EBITDA margin expansion by Year 4.
-                    </p>
-                  </div>
-
-                  <div className="p-4 rounded-xl bg-white dark:bg-[#131B2C] border border-slate-200 dark:border-[#1E2B42]">
-                    <div className="font-bold text-sm text-slate-900 dark:text-white flex items-center gap-1.5">
-                      <CheckCircle2 className="w-4 h-4 text-burgundy dark:text-[#EFA4AD]" />
-                      <span>Capital Intensity Governance</span>
-                    </div>
-                    <p className="text-xs text-slate-600 dark:text-slate-300 mt-2 leading-relaxed">
-                      Dark store expansion moderates from +160 hubs in FY27 to +130 in FY29, redirecting cash flows into supply chain automation.
-                    </p>
-                  </div>
+                {/* Analytical Takeaway */}
+                <div className="p-4 rounded-xl bg-white dark:bg-[#141C2E] border border-slate-200 dark:border-slate-800 text-xs sm:text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+                  <strong className="text-slate-900 dark:text-white font-grotesk font-bold">Commercial Takeaway: </strong>
+                  The sensitivity analysis demonstrates that valuation is resilient above $4.0B across realistic macro shocks. Achieving unit economics inflection (₹18 contribution margin) by FY27 provides substantial margin of safety before international expansion.
                 </div>
-              </div>
-            </motion.div>
-          )}
+              </motion.div>
+            )}
 
-          {/* TAB 2: CIPLA COMPARABLE COMPANY ANALYSIS */}
-          {activeTab === 'cca' && (
-            <motion.div
-              key="cca"
-              initial={{ opacity: 0, y: 15 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -15 }}
-              transition={{ duration: 0.25 }}
-              className="space-y-8"
-            >
-              <div className="bg-[#FAF8F5] dark:bg-[#0F1523] border border-slate-200 dark:border-[#223049] rounded-2xl p-6 sm:p-8">
-                <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 pb-6 border-b border-slate-200 dark:border-[#223049]">
+            {/* TAB 2: CIPLA CCA PEER COMPS */}
+            {activeTab === 'cca' && (
+              <motion.div
+                key="cca"
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -10 }}
+                transition={{ duration: 0.25 }}
+                className="space-y-8"
+              >
+                <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 pb-6 border-b border-slate-200 dark:border-[#202E46]">
                   <div>
-                    <div className="flex items-center gap-2">
-                      <span className="px-2.5 py-0.5 rounded text-xs font-mono font-bold uppercase bg-navy/10 text-navy-800 dark:bg-navy-800 dark:text-white">
-                        Relative Valuation & Peer Benchmarking
-                      </span>
-                      <span className="text-xs text-slate-500 font-mono">Indian Pharma Sector</span>
-                    </div>
-                    <h3 className="text-2xl sm:text-3xl font-grotesk font-bold mt-2 text-slate-900 dark:text-white">
-                      Cipla Comparable Company Analysis (CCA)
+                    <span className="text-xs font-mono font-bold text-gold-dark dark:text-gold uppercase tracking-wider">
+                      Relative Comps & Multiple Benchmarking
+                    </span>
+                    <h3 className="text-2xl sm:text-3xl font-grotesk font-extrabold text-slate-900 dark:text-white mt-1">
+                      Cipla Limited vs. Tier-1 Pharmaceutical Peers
                     </h3>
-                    <p className="mt-2 text-slate-600 dark:text-slate-300 max-w-3xl text-sm sm:text-base">
-                      Comprehensive relative valuation analyzing EV/EBITDA, EV/Revenue, and P/E multiples across major Indian pharmaceutical peers. Identifies a +75.5% implied upside for Cipla Limited based on peer median multiples.
+                    <p className="text-sm text-slate-600 dark:text-slate-300 mt-2 max-w-2xl">
+                      Benchmarked against Sun Pharma, Dr. Reddy's, and Mankind Pharma. Peer median EV/EBITDA of 23.79x indicates significant relative undervaluation (+75.5% upside).
                     </p>
                   </div>
 
                   <a
                     href="/downloads/CCA_Valuation_Model_Cipla.xlsx"
-                    download="CCA_Valuation_Model_Cipla.xlsx"
-                    className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-gold hover:bg-gold-dark text-slate-950 font-bold text-sm shadow-md transition-all shrink-0 self-start lg:self-center"
+                    download
+                    className="inline-flex items-center gap-2.5 px-6 py-3.5 bg-gold hover:bg-gold-dark text-slate-950 font-sans font-bold text-sm rounded-xl shadow-md transition-all shrink-0 hover:scale-105"
                   >
-                    <FileSpreadsheet className="w-4 h-4" />
+                    <Download className="w-4 h-4 text-slate-950" />
                     <span>Download CCA Sheet (.xlsx)</span>
                   </a>
                 </div>
 
-                {/* Target Valuation Summary Card */}
-                <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mt-6">
-                  <div className="p-4 rounded-xl bg-white dark:bg-[#161F33] border border-slate-200 dark:border-[#2A3B59]">
-                    <div className="text-xs font-mono text-slate-500">Current Share Price</div>
-                    <div className="text-xl sm:text-2xl font-bold font-mono text-slate-900 dark:text-white mt-1">₹1,452.50</div>
-                    <div className="text-xs text-slate-500 mt-0.5">80.7 Cr shares outstanding</div>
-                  </div>
-                  <div className="p-4 rounded-xl bg-white dark:bg-[#161F33] border border-slate-200 dark:border-[#2A3B59]">
-                    <div className="text-xs font-mono text-slate-500">Cipla EV / EBITDA</div>
-                    <div className="text-xl sm:text-2xl font-bold font-mono text-slate-700 dark:text-slate-200 mt-1">13.94x</div>
-                    <div className="text-xs text-slate-500 mt-0.5">vs Peer Median: 23.79x</div>
-                  </div>
-                  <div className="p-4 rounded-xl bg-gold/10 border border-gold/30">
-                    <div className="text-xs font-mono text-gold-dark dark:text-gold font-bold">Implied Value Per Share</div>
-                    <div className="text-xl sm:text-2xl font-bold font-mono text-gold-dark dark:text-gold mt-1">₹2,548.67</div>
-                    <div className="text-xs text-slate-600 dark:text-slate-300 mt-0.5">Via Peer Median EV/EBITDA</div>
-                  </div>
-                  <div className="p-4 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800">
-                    <div className="text-xs font-mono text-emerald-700 dark:text-emerald-300 font-bold">Implied Valuation Upside</div>
-                    <div className="text-xl sm:text-2xl font-bold font-mono text-emerald-700 dark:text-emerald-400 mt-1">+75.5%</div>
-                    <div className="text-xs text-slate-600 dark:text-slate-300 mt-0.5">Significant discount to peers</div>
-                  </div>
-                </div>
-
-                {/* Peer Companies Benchmark Table */}
-                <div className="mt-8 overflow-x-auto">
-                  <div className="text-sm font-bold font-mono uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-3 flex items-center gap-2">
+                {/* Peer Benchmarking Table */}
+                <div>
+                  <h4 className="text-sm font-mono uppercase tracking-wider text-slate-500 mb-3 flex items-center gap-2">
                     <BarChart3 className="w-4 h-4 text-gold" />
-                    <span>Peer Group Financials & Trading Multiples (INR Crores)</span>
-                  </div>
-                  <table className="w-full text-left text-xs sm:text-sm border-collapse min-w-[700px]">
-                    <thead>
-                      <tr className="border-b border-slate-200 dark:border-[#243450] text-slate-500 dark:text-slate-400 font-mono text-xs">
-                        <th className="py-2.5 px-3">Company</th>
-                        <th className="py-2.5 px-3 text-right">Share Price</th>
-                        <th className="py-2.5 px-3 text-right">Enterprise Value</th>
-                        <th className="py-2.5 px-3 text-right">Revenue</th>
-                        <th className="py-2.5 px-3 text-right">EBITDA</th>
-                        <th className="py-2.5 px-3 text-right">EV / Rev</th>
-                        <th className="py-2.5 px-3 text-right">EV / EBITDA</th>
-                        <th className="py-2.5 px-3 text-right">P / E</th>
-                      </tr>
-                    </thead>
-                    <tbody className="divide-y divide-slate-100 dark:divide-[#1C283E]">
-                      {ccaCompanies.map(c => (
-                        <tr 
-                          key={c.name} 
-                          className={c.isTarget ? 'bg-gold/15 dark:bg-gold/20 font-semibold border-y-2 border-gold/40' : 'hover:bg-slate-50 dark:hover:bg-[#131B2D]'}
-                        >
-                          <td className="py-2.5 px-3 font-medium text-slate-900 dark:text-white flex items-center gap-1.5">
-                            {c.isTarget && <span className="text-gold font-bold">★</span>}
-                            <span>{c.name}</span>
-                          </td>
-                          <td className="py-2.5 px-3 text-right font-mono">₹{c.price.toFixed(2)}</td>
-                          <td className="py-2.5 px-3 text-right font-mono">₹{c.ev.toLocaleString()}</td>
-                          <td className="py-2.5 px-3 text-right font-mono">₹{c.revenue.toLocaleString()}</td>
-                          <td className="py-2.5 px-3 text-right font-mono">₹{c.ebitda.toLocaleString()}</td>
-                          <td className="py-2.5 px-3 text-right font-mono">{c.evRev}</td>
-                          <td className={`py-2.5 px-3 text-right font-mono font-bold ${c.isTarget ? 'text-gold-dark dark:text-gold' : 'text-slate-800 dark:text-slate-200'}`}>
-                            {c.evEbitda}
-                          </td>
-                          <td className="py-2.5 px-3 text-right font-mono">{c.pe}</td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                </div>
-
-                {/* Multiple Summary Benchmarks (Quartiles) */}
-                <div className="mt-8 pt-6 border-t border-slate-200 dark:border-[#223049]">
-                  <h4 className="text-sm font-bold font-mono uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-3">
-                    Peer Benchmark Quartile Distribution
+                    <span>Comparable Trading Multiples (₹ in Crores)</span>
                   </h4>
-                  <div className="overflow-x-auto">
-                    <table className="w-full text-center text-xs sm:text-sm border-collapse font-mono min-w-[550px]">
-                      <thead>
-                        <tr className="bg-slate-100 dark:bg-[#161F33] text-slate-600 dark:text-slate-300">
-                          <th className="py-2 px-3 text-left">Multiple</th>
-                          <th className="py-2 px-3">High</th>
-                          <th className="py-2 px-3">75th %ile</th>
-                          <th className="py-2 px-3">Average</th>
-                          <th className="py-2 px-3 text-gold-dark dark:text-gold font-bold">Median</th>
-                          <th className="py-2 px-3">25th %ile</th>
-                          <th className="py-2 px-3">Low</th>
+                  <div className="overflow-x-auto rounded-xl border border-slate-200 dark:border-[#1E293B]">
+                    <table className="w-full text-left text-xs sm:text-sm font-mono">
+                      <thead className="bg-slate-100 dark:bg-[#161F33] text-slate-700 dark:text-slate-300 border-b border-slate-200 dark:border-[#1E293B]">
+                        <tr>
+                          <th className="py-3 px-4">Company</th>
+                          <th className="py-3 px-4">CMP (₹)</th>
+                          <th className="py-3 px-4">Market Cap</th>
+                          <th className="py-3 px-4">Enterprise Value</th>
+                          <th className="py-3 px-4">EV / Revenue</th>
+                          <th className="py-3 px-4">EV / EBITDA</th>
+                          <th className="py-3 px-4">P / E Ratio</th>
                         </tr>
                       </thead>
-                      <tbody className="divide-y divide-slate-100 dark:divide-[#1C283E]">
-                        {ccaBenchmarks.map(b => (
-                          <tr key={b.metric} className="hover:bg-slate-50 dark:hover:bg-[#131B2D]">
-                            <td className="py-2.5 px-3 text-left font-sans font-medium text-slate-800 dark:text-slate-200">{b.metric}</td>
-                            <td className="py-2.5 px-3">{b.high}</td>
-                            <td className="py-2.5 px-3">{b.p75}</td>
-                            <td className="py-2.5 px-3">{b.avg}</td>
-                            <td className="py-2.5 px-3 text-gold-dark dark:text-gold font-bold">{b.median}</td>
-                            <td className="py-2.5 px-3">{b.p25}</td>
-                            <td className="py-2.5 px-3">{b.low}</td>
+                      <tbody className="divide-y divide-slate-200/80 dark:divide-slate-800">
+                        {ccaCompanies.map(c => (
+                          <tr key={c.ticker} className={c.isTarget ? 'bg-gold/10 font-bold' : ''}>
+                            <td className="py-3 px-4 font-semibold text-slate-900 dark:text-white flex items-center gap-2">
+                              {c.isTarget && <span className="w-2 h-2 rounded-full bg-gold" />}
+                              <span>{c.name}</span>
+                            </td>
+                            <td className="py-3 px-4">₹{c.price.toFixed(2)}</td>
+                            <td className="py-3 px-4">₹{c.eqVal.toLocaleString()} Cr</td>
+                            <td className="py-3 px-4">₹{c.ev.toLocaleString()} Cr</td>
+                            <td className="py-3 px-4">{c.evRev}</td>
+                            <td className={`py-3 px-4 font-bold ${c.isTarget ? 'text-gold-dark dark:text-gold' : ''}`}>{c.evEbitda}</td>
+                            <td className="py-3 px-4">{c.pe}</td>
                           </tr>
                         ))}
                       </tbody>
@@ -479,167 +369,140 @@ export default function FinancialQuantSection() {
                   </div>
                 </div>
 
-                {/* Implied Share Price Derivation Box */}
-                <div className="mt-8 p-5 rounded-xl bg-navy text-white border border-gold/40">
-                  <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
-                    <div>
-                      <div className="text-xs uppercase font-mono tracking-wider text-gold">Derivation Formula</div>
-                      <div className="font-mono text-sm sm:text-base mt-1 font-bold">
-                        Implied Value / Share = [ (Target EBITDA × Peer Median Multiple) − Net Debt ] ÷ Shares Outstanding
-                      </div>
-                      <div className="text-xs text-slate-300 mt-1 font-mono">
-                        = [ (₹8,980 Cr × 23.79x) − ₹8,000 Cr ] ÷ 80.7 Cr = ₹2,548.67 / Share
-                      </div>
+                {/* Multiple Summary Statistics */}
+                <div className="pt-2">
+                  <h4 className="text-sm font-mono uppercase tracking-wider text-slate-500 mb-3 flex items-center gap-2">
+                    <Target className="w-4 h-4 text-gold" />
+                    <span>Peer Group Summary Statistics</span>
+                  </h4>
+                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
+                    <div className="p-4 rounded-xl bg-white dark:bg-[#141C2E] border border-slate-200 dark:border-slate-800 text-center">
+                      <span className="text-xs font-mono text-slate-500">Peer Median EV/EBITDA</span>
+                      <div className="font-mono font-bold text-2xl text-gold-dark dark:text-gold mt-1">23.79x</div>
+                      <span className="text-[11px] font-mono text-slate-400 mt-1">Target currently 13.94x</span>
                     </div>
-                    <div className="text-right shrink-0">
-                      <div className="text-xs text-slate-300 uppercase font-mono">Current CMP vs Target</div>
-                      <div className="text-2xl font-bold font-mono text-gold mt-0.5">₹1,452.50 → ₹2,548.67</div>
+                    <div className="p-4 rounded-xl bg-white dark:bg-[#141C2E] border border-slate-200 dark:border-slate-800 text-center">
+                      <span className="text-xs font-mono text-slate-500">Implied Target Value</span>
+                      <div className="font-mono font-bold text-2xl text-emerald-600 dark:text-emerald-400 mt-1">₹2,548.67</div>
+                      <span className="text-[11px] font-mono text-slate-400 mt-1">vs. CMP ₹1,452.50</span>
+                    </div>
+                    <div className="p-4 rounded-xl bg-white dark:bg-[#141C2E] border border-slate-200 dark:border-slate-800 text-center">
+                      <span className="text-xs font-mono text-slate-500">Implied Equity Value</span>
+                      <div className="font-mono font-bold text-2xl text-slate-900 dark:text-white mt-1">₹205,678 Cr</div>
+                      <span className="text-[11px] font-mono text-slate-400 mt-1">Base EV ₹213,678 Cr</span>
+                    </div>
+                    <div className="p-4 rounded-xl bg-white dark:bg-[#141C2E] border border-slate-200 dark:border-slate-800 text-center">
+                      <span className="text-xs font-mono text-slate-500">Re-Rating Upside</span>
+                      <div className="font-mono font-bold text-2xl text-emerald-600 dark:text-emerald-400 mt-1">+75.5%</div>
+                      <span className="text-[11px] font-mono text-slate-400 mt-1">Multiple expansion potential</span>
                     </div>
                   </div>
                 </div>
-              </div>
-            </motion.div>
-          )}
 
-          {/* TAB 3: ARIMA TIME-SERIES & ADF STATIONARITY */}
-          {activeTab === 'arima' && (
-            <motion.div
-              key="arima"
-              initial={{ opacity: 0, y: 15 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -15 }}
-              transition={{ duration: 0.25 }}
-              className="space-y-8"
-            >
-              <div className="bg-[#FAF8F5] dark:bg-[#0F1523] border border-slate-200 dark:border-[#223049] rounded-2xl p-6 sm:p-8">
-                <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 pb-6 border-b border-slate-200 dark:border-[#223049]">
+                {/* Analytical Takeaway */}
+                <div className="p-4 rounded-xl bg-white dark:bg-[#141C2E] border border-slate-200 dark:border-slate-800 text-xs sm:text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+                  <strong className="text-slate-900 dark:text-white font-grotesk font-bold">Valuation Conclusion: </strong>
+                  Cipla trades at an unjustified 41% discount to Sun Pharma and Dr. Reddy's despite superior domestic formulation margins. Re-rating to peer median multiples yields an implied target of ₹2,548.67 per share.
+                </div>
+              </motion.div>
+            )}
+
+            {/* TAB 3: ARIMA ECONOMETRIC FORECASTING */}
+            {activeTab === 'arima' && (
+              <motion.div
+                key="arima"
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -10 }}
+                transition={{ duration: 0.25 }}
+                className="space-y-8"
+              >
+                <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 pb-6 border-b border-slate-200 dark:border-[#202E46]">
                   <div>
-                    <div className="flex items-center gap-2">
-                      <span className="px-2.5 py-0.5 rounded text-xs font-mono font-bold uppercase bg-burgundy/10 text-burgundy dark:bg-burgundy/30 dark:text-[#EFA4AD]">
-                        Econometric Modeling & Unit-Root Testing
-                      </span>
-                      <span className="text-xs text-slate-500 font-mono">1,235 Daily Trading Days</span>
-                    </div>
-                    <h3 className="text-2xl sm:text-3xl font-grotesk font-bold mt-2 text-slate-900 dark:text-white">
-                      ARIMA Time-Series Forecasting & Stationarity Analysis
+                    <span className="text-xs font-mono font-bold text-gold-dark dark:text-gold uppercase tracking-wider">
+                      Time-Series Econometrics & Unit-Root Testing
+                    </span>
+                    <h3 className="text-2xl sm:text-3xl font-grotesk font-extrabold text-slate-900 dark:text-white mt-1">
+                      Cipla Historical Equity Series (1,235 Daily Observations)
                     </h3>
-                    <p className="mt-2 text-slate-600 dark:text-slate-300 max-w-3xl text-sm sm:text-base">
-                      Econometric forecasting using Augmented Dickey-Fuller (ADF) regression testing to confirm unit-root elimination, followed by ARIMA(1,1,1) parameter estimation achieving an R² of 0.9943 on 1,235 daily observations.
+                    <p className="text-sm text-slate-600 dark:text-slate-300 mt-2 max-w-2xl">
+                      Augmented Dickey-Fuller (ADF) testing confirmed non-stationarity at level and strict stationarity on first difference (ΔYt, p = 0.0383 &lt; 0.05). ARIMA(1,1,1) specification achieved R² = 0.9943.
                     </p>
                   </div>
 
                   <a
                     href="/downloads/ADF_Test_ARIMA_Forecasting.xlsx"
-                    download="ADF_Test_ARIMA_Forecasting.xlsx"
-                    className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-gold hover:bg-gold-dark text-slate-950 font-bold text-sm shadow-md transition-all shrink-0 self-start lg:self-center"
+                    download
+                    className="inline-flex items-center gap-2.5 px-6 py-3.5 bg-gold hover:bg-gold-dark text-slate-950 font-sans font-bold text-sm rounded-xl shadow-md transition-all shrink-0 hover:scale-105"
                   >
-                    <FileSpreadsheet className="w-4 h-4" />
-                    <span>Download ADF & ARIMA Sheet (.xlsx)</span>
+                    <Download className="w-4 h-4 text-slate-950" />
+                    <span>Download ADF & ARIMA Model (.xlsx)</span>
                   </a>
                 </div>
 
-                {/* Key Econometric Diagnostics Strip */}
-                <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-6">
-                  <div className="p-4 rounded-xl bg-white dark:bg-[#161F33] border border-slate-200 dark:border-[#2A3B59]">
-                    <div className="text-xs font-mono text-slate-500">Sample Size</div>
-                    <div className="text-xl sm:text-2xl font-bold font-mono text-slate-900 dark:text-white mt-1">1,235</div>
-                    <div className="text-xs text-slate-500 mt-0.5">Daily price observations</div>
+                {/* Statistical Parameters Grid */}
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
+                  <div className="p-4 rounded-xl bg-white dark:bg-[#141C2E] border border-slate-200 dark:border-slate-800">
+                    <span className="text-xs font-mono text-slate-500">Sample Size</span>
+                    <div className="font-mono font-bold text-2xl text-slate-900 dark:text-white mt-1">{arimaStats.observations}</div>
+                    <span className="text-[11px] font-mono text-slate-400 mt-1">Daily equity closes</span>
                   </div>
-                  <div className="p-4 rounded-xl bg-white dark:bg-[#161F33] border border-slate-200 dark:border-[#2A3B59]">
-                    <div className="text-xs font-mono text-slate-500">Model Fit (R²)</div>
-                    <div className="text-xl sm:text-2xl font-bold font-mono text-gold-dark dark:text-gold mt-1">0.9943</div>
-                    <div className="text-xs text-slate-500 mt-0.5">Multiple R: 0.9972</div>
+
+                  <div className="p-4 rounded-xl bg-white dark:bg-[#141C2E] border border-slate-200 dark:border-slate-800">
+                    <span className="text-xs font-mono text-slate-500">Regression R²</span>
+                    <div className="font-mono font-bold text-2xl text-emerald-600 dark:text-emerald-400 mt-1">{arimaStats.rSquare.toFixed(4)}</div>
+                    <span className="text-[11px] font-mono text-slate-400 mt-1">Adjusted R²: {arimaStats.adjRSquare.toFixed(4)}</span>
                   </div>
-                  <div className="p-4 rounded-xl bg-white dark:bg-[#161F33] border border-slate-200 dark:border-[#2A3B59]">
-                    <div className="text-xs font-mono text-slate-500">AR(1) Coefficient</div>
-                    <div className="text-xl sm:text-2xl font-bold font-mono text-slate-900 dark:text-white mt-1">0.9972</div>
-                    <div className="text-xs text-slate-500 mt-0.5">Autoregressive lag weight</div>
+
+                  <div className="p-4 rounded-xl bg-white dark:bg-[#141C2E] border border-slate-200 dark:border-slate-800">
+                    <span className="text-xs font-mono text-slate-500">ADF p-Value (ΔYt)</span>
+                    <div className="font-mono font-bold text-2xl text-gold-dark dark:text-gold mt-1">0.0383</div>
+                    <span className="text-[11px] font-mono text-emerald-600 dark:text-emerald-400 font-semibold mt-1">p &lt; 0.05 (Stationary)</span>
                   </div>
-                  <div className="p-4 rounded-xl bg-white dark:bg-[#161F33] border border-slate-200 dark:border-[#2A3B59]">
-                    <div className="text-xs font-mono text-slate-500">Residual Std Error</div>
-                    <div className="text-xl sm:text-2xl font-bold font-mono text-emerald-600 dark:text-emerald-400 mt-1">18.32</div>
-                    <div className="text-xs text-slate-500 mt-0.5">Tracking error variance</div>
+
+                  <div className="p-4 rounded-xl bg-white dark:bg-[#141C2E] border border-slate-200 dark:border-slate-800">
+                    <span className="text-xs font-mono text-slate-500">Standard Error</span>
+                    <div className="font-mono font-bold text-2xl text-slate-900 dark:text-white mt-1">₹{arimaStats.stdError.toFixed(2)}</div>
+                    <span className="text-[11px] font-mono text-slate-400 mt-1">AR(1) = {arimaStats.arCoeff.toFixed(4)}</span>
                   </div>
                 </div>
 
-                {/* ADF Stationarity Comparison Table */}
-                <div className="mt-8 pt-6 border-t border-slate-200 dark:border-[#223049]">
-                  <h4 className="text-sm font-bold font-mono uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-3 flex items-center gap-2">
+                {/* Econometric Diagnostic Exhibit */}
+                <div className="p-5 rounded-2xl bg-white dark:bg-[#141C2E] border border-slate-200 dark:border-slate-800">
+                  <h4 className="text-sm font-mono uppercase tracking-wider text-slate-500 mb-3 flex items-center gap-2">
                     <Activity className="w-4 h-4 text-gold" />
-                    <span>Augmented Dickey-Fuller (ADF) Hypothesis Test Results</span>
+                    <span>Hypothesis Testing & Unit Root Diagnostics</span>
                   </h4>
-
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                    {/* Level Test */}
-                    <div className="p-5 rounded-xl bg-white dark:bg-[#131B2C] border border-slate-200 dark:border-[#1E2B42]">
-                      <div className="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-[#1E2B42]">
-                        <span className="font-mono text-xs font-bold text-slate-500 uppercase">Step 01 // Level Series (Yt)</span>
-                        <span className="px-2 py-0.5 rounded text-xs font-bold bg-amber-500/10 text-amber-600 dark:text-amber-400">
-                          Non-Stationary (Unit Root Present)
-                        </span>
-                      </div>
-                      <div className="mt-4 space-y-2 text-xs font-mono text-slate-600 dark:text-slate-300">
-                        <div className="flex justify-between"><span>Multiple R:</span> <span className="font-bold">0.0209</span></div>
-                        <div className="flex justify-between"><span>R Square:</span> <span className="font-bold">0.00044</span></div>
-                        <div className="flex justify-between"><span>Intercept t-Stat:</span> <span className="font-bold">-0.490</span></div>
-                        <div className="flex justify-between"><span>P-Value:</span> <span className="font-bold">0.6239 (Insignificant)</span></div>
-                      </div>
-                      <div className="mt-4 p-3 rounded-lg bg-slate-50 dark:bg-[#0E1522] text-xs text-slate-600 dark:text-slate-300 leading-relaxed font-sans">
-                        <strong>Analytical Inference:</strong> High p-value (&gt; 0.05) fails to reject the null hypothesis of a unit root. Direct regression on price level would lead to spurious correlation.
+                  <div className="space-y-3 font-mono text-xs sm:text-sm text-slate-600 dark:text-slate-300">
+                    <div className="p-3 rounded-lg bg-slate-50 dark:bg-[#0E1524] border border-slate-200/60 dark:border-slate-800 flex items-start gap-3">
+                      <CheckCircle2 className="w-4 h-4 text-emerald-500 mt-0.5 shrink-0" />
+                      <div>
+                        <strong className="text-slate-900 dark:text-white">Level Series Test: </strong>
+                        Null hypothesis (unit root exists) could not be rejected on raw closing prices (R² = 0.0004), proving financial series are non-stationary in levels.
                       </div>
                     </div>
-
-                    {/* Differenced Test */}
-                    <div className="p-5 rounded-xl bg-white dark:bg-[#131B2C] border border-slate-200 dark:border-[#1E2B42]">
-                      <div className="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-[#1E2B42]">
-                        <span className="font-mono text-xs font-bold text-slate-500 uppercase">Step 02 // First Difference (ΔYt)</span>
-                        <span className="px-2 py-0.5 rounded text-xs font-bold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">
-                          Stationary (Null Rejected)
-                        </span>
-                      </div>
-                      <div className="mt-4 space-y-2 text-xs font-mono text-slate-600 dark:text-slate-300">
-                        <div className="flex justify-between"><span>Significance F:</span> <span className="font-bold text-emerald-600 dark:text-emerald-400">0.0383 (p &lt; 0.05)</span></div>
-                        <div className="flex justify-between"><span>F-Statistic:</span> <span className="font-bold">3.271</span></div>
-                        <div className="flex justify-between"><span>Standard Error:</span> <span className="font-bold">0.0145</span></div>
-                        <div className="flex justify-between"><span>Observations:</span> <span className="font-bold">1,235</span></div>
-                      </div>
-                      <div className="mt-4 p-3 rounded-lg bg-slate-50 dark:bg-[#0E1522] text-xs text-slate-600 dark:text-slate-300 leading-relaxed font-sans">
-                        <strong>Analytical Inference:</strong> Statistical significance p &lt; 0.05 rejects the unit root hypothesis. The series is integrated of order 1 [I(1)], validating ARIMA parameter training.
+                    <div className="p-3 rounded-lg bg-slate-50 dark:bg-[#0E1524] border border-slate-200/60 dark:border-slate-800 flex items-start gap-3">
+                      <CheckCircle2 className="w-4 h-4 text-emerald-500 mt-0.5 shrink-0" />
+                      <div>
+                        <strong className="text-slate-900 dark:text-white">First Difference Test: </strong>
+                        Null hypothesis successfully rejected at the 5% significance level (p = 0.0383 &lt; 0.05), satisfying the mathematical precondition for ARIMA estimation.
                       </div>
                     </div>
                   </div>
                 </div>
 
-                {/* ARIMA Model Output Summary */}
-                <div className="mt-8 p-5 rounded-xl bg-navy text-white border border-gold/40">
-                  <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                    <div>
-                      <div className="text-xs uppercase font-mono tracking-wider text-gold">Model Specification</div>
-                      <div className="font-mono text-lg font-bold mt-1">ARIMA(1, 1, 1)</div>
-                      <div className="text-xs text-slate-300 mt-1">1st-order autoregressive + 1st-order difference + 1st-order moving average</div>
-                    </div>
-
-                    <div>
-                      <div className="text-xs uppercase font-mono tracking-wider text-gold">Regression Equation</div>
-                      <div className="font-mono text-sm mt-1">
-                        Ŷt = 0.9972 · Yt-1 + 0.0267 · εt-1
-                      </div>
-                      <div className="text-xs text-slate-300 mt-1">AR coefficient = 0.9972 | MA residual dampener = 0.0267</div>
-                    </div>
-
-                    <div>
-                      <div className="text-xs uppercase font-mono tracking-wider text-gold">Forecast Window</div>
-                      <div className="font-mono text-lg font-bold mt-1 text-gold">₹1,433 – ₹1,502</div>
-                      <div className="text-xs text-slate-300 mt-1">14-day projection range with 95% confidence bands</div>
-                    </div>
-                  </div>
+                {/* Analytical Takeaway */}
+                <div className="p-4 rounded-xl bg-white dark:bg-[#141C2E] border border-slate-200 dark:border-slate-800 text-xs sm:text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+                  <strong className="text-slate-900 dark:text-white font-grotesk font-bold">Methodological Takeaway: </strong>
+                  Eliminated spurious regression bias through rigorous unit-root differencing, enabling robust short-horizon price forecasting with a minimal standard error of ₹18.32.
                 </div>
-              </div>
-            </motion.div>
-          )}
-        </AnimatePresence>
+              </motion.div>
+            )}
+
+          </AnimatePresence>
+        </div>
+
       </div>
     </section>
   );
 }
-

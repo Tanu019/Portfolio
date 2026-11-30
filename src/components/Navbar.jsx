@@ -29,12 +29,9 @@ export default function Navbar({ theme, onToggleTheme, onOpenResume, onOpenComma
   }, []);
 
   const navLinks = [
-    { name: 'About', href: '#about' },
-    { name: 'Capabilities', href: '#capabilities' },
-    { name: 'Projects', href: '#projects' },
-    { name: 'Quant Analysis', href: '#quant-analysis' },
-    { name: 'Analytics Lab', href: '#analytics-lab' },
-    { name: 'Skills', href: '#skills' },
+    { name: 'Core Stack', href: '#skills' },
+    { name: 'Financial Models', href: '#financial-models' },
+    { name: 'Analytics Projects', href: '#projects' },
     { name: 'Experience', href: '#experience' },
     { name: 'Contact', href: '#contact' },
   ];

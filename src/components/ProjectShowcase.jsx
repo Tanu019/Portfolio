@@ -68,7 +68,7 @@ export default function ProjectShowcase({ onSelectProjectFromParent, externalSel
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-gold/10 border border-gold/30 text-gold-dark dark:text-gold mb-3">
                 <FolderKanban className="w-3.5 h-3.5" />
                 <span className="font-mono text-xs font-bold uppercase tracking-wider">
-                  Section 4 // Empirical Case Studies & Applications
+                  Analytics & BI Case Studies
                 </span>
               </div>
 
@@ -76,7 +76,7 @@ export default function ProjectShowcase({ onSelectProjectFromParent, externalSel
                 Featured Projects
               </h2>
               <p className="font-sans text-sm sm:text-base text-slate-600 dark:text-slate-300 mt-2.5 leading-relaxed">
-                Filterable showcase of institutional valuation models, interactive BI dashboards, econometric forecasting, and deployed AI assistants.
+                Filterable showcase of interactive retail BI dashboards, SQL database pipelines, decision science simulations, and deployed AI assistants.
               </p>
             </div>
 

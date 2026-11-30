@@ -57,7 +57,7 @@ export default function Hero({ onExploreWork, onConnect, onOpenResume }) {
                 Tanu Chaudhary
               </h1>
               <p className="font-grotesk font-semibold text-lg sm:text-xl text-gold-dark dark:text-gold mt-2">
-                Business Analyst | Financial & Data Analytics
+                Data Analyst | Financial Modeling & Business Intelligence
               </p>
             </div>
 
@@ -68,7 +68,7 @@ export default function Hero({ onExploreWork, onConnect, onOpenResume }) {
                   <Sparkles className="w-4 h-4" />
                 </div>
                 <p className="font-sans text-xs sm:text-sm text-slate-700 dark:text-slate-200 leading-relaxed font-medium">
-                  "Turning financial data, business intelligence, and predictive analytics into actionable business insights."
+                  "Turning financial models, SQL data extraction, and executive business intelligence into actionable commercial insights."
                 </p>
               </div>
             </div>
@@ -76,19 +76,19 @@ export default function Hero({ onExploreWork, onConnect, onOpenResume }) {
             {/* Action Buttons Row */}
             <div className="flex flex-wrap items-center gap-3 pt-1">
               <a
-                href="#projects"
-                className="inline-flex items-center gap-2 px-6 py-3.5 bg-navy hover:bg-navy-700 text-white font-sans font-bold text-sm rounded-xl shadow-lg border border-gold/40 hover:border-gold transition-all"
+                href="#financial-models"
+                className="inline-flex items-center gap-2 px-5 py-3.5 bg-gold hover:bg-gold-dark text-slate-950 font-sans font-bold text-sm rounded-xl shadow-md transition-all hover:scale-[1.02]"
               >
-                <span>View Projects</span>
-                <ArrowUpRight className="w-4 h-4 text-gold" />
+                <TrendingUp className="w-4 h-4 text-slate-950" />
+                <span>Financial Models</span>
+                <ArrowUpRight className="w-4 h-4 text-slate-950" />
               </a>
 
               <a
-                href="#quant-analysis"
-                className="inline-flex items-center gap-2 px-5 py-3.5 bg-gold hover:bg-gold-dark text-slate-950 font-sans font-bold text-sm rounded-xl shadow-md transition-all"
+                href="#projects"
+                className="inline-flex items-center gap-2 px-5 py-3.5 bg-navy hover:bg-navy-700 text-white font-sans font-bold text-sm rounded-xl shadow-lg border border-gold/40 hover:border-gold transition-all"
               >
-                <TrendingUp className="w-4 h-4 text-slate-950" />
-                <span>Quantitative Models</span>
+                <span>Analytics Projects</span>
               </a>
 
               {onOpenResume && (

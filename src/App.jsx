@@ -142,36 +142,27 @@ export default function App() {
 
       {/* SECTION 1: HERO */}
       <Hero
-        onExploreWork={() => scrollToSection('projects')}
+        onExploreWork={() => scrollToSection('financial-models')}
         onConnect={() => scrollToSection('contact')}
         onOpenResume={() => setResumeOpen(true)}
       />
 
-      {/* SECTION 2: ABOUT ME */}
-      <AboutSection onOpenResume={() => setResumeOpen(true)} />
-
-      {/* SECTION 3: WHAT I BRING TO THE TABLE (Ranked 1-6) */}
+      {/* SECTION 2: CORE ANALYTICAL & FINANCIAL STACK */}
       <SkillsSection />
 
-      {/* SECTION 4: FEATURED PROJECTS (Filterable) */}
+      {/* SECTION 3: FLAGSHIP FINANCIAL & VALUATION MODELS */}
+      <FinancialQuantSection />
+
+      {/* SECTION 4: BI & DATA ANALYTICS CASE STUDIES */}
       <ProjectShowcase 
         onSelectProjectFromParent={(proj) => setSelectedModalProject(proj)}
         externalSelectedProject={selectedModalProject}
       />
 
-      {/* SECTION 5: FINANCIAL & QUANTITATIVE ANALYSIS (DCF / CCA / ARIMA Deep Dives) */}
-      <FinancialQuantSection />
-
-      {/* SECTION 6: INTERACTIVE ANALYTICS LAB (Live Simulators) */}
-      <AnalyticsLab />
-
-      {/* SECTION 7: TECHNICAL SKILLS TOOLKIT */}
-      <TechnicalSkillsSection />
-
-      {/* SECTION 8: EDUCATION, EXPERIENCE & LEADERSHIP */}
+      {/* SECTION 5: EDUCATION, EXPERIENCE & LEADERSHIP */}
       <ExperienceEducationSection />
 
-      {/* SECTION 9: CONTACT & RECRUITER CONNECT */}
+      {/* SECTION 6: CONTACT & RECRUITER CONNECT */}
       <ContactSection onOpenResume={() => setResumeOpen(true)} />
 
       {/* Footer */}
