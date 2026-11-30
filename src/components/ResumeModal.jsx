@@ -12,15 +12,15 @@ export default function ResumeModal({ isOpen, onClose }) {
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 lg:p-8 overflow-y-auto bg-slate-950/75 dark:bg-slate-950/85 backdrop-blur-md animate-fadeIn">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-6 lg:p-8 overflow-y-auto bg-slate-950/75 dark:bg-slate-950/85 backdrop-blur-md animate-fadeIn">
       <div 
-        className="relative w-full max-w-4xl bg-white dark:bg-[#0F141F] text-slate-900 dark:text-white rounded-2xl border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden my-auto max-h-[94vh] flex flex-col"
+        className="relative w-full max-w-4xl bg-white dark:bg-[#0F141F] text-slate-900 dark:text-white rounded-2xl border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden my-auto max-h-[96vh] sm:max-h-[94vh] flex flex-col"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Modal Top Action Bar */}
-        <div className="bg-slate-100 dark:bg-[#0A0F17] px-4 sm:px-6 py-3 sm:py-3.5 flex items-center justify-between border-b border-slate-200 dark:border-slate-800 shrink-0">
+        <div className="bg-slate-100 dark:bg-[#0A0F17] px-3.5 sm:px-6 py-2.5 sm:py-3.5 flex items-center justify-between border-b border-slate-200 dark:border-slate-800 shrink-0">
           <div className="flex items-center gap-2">
-            <span className="font-sans text-[11px] uppercase bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/60 px-2.5 py-1 rounded-md font-bold">
+            <span className="font-sans text-[10px] sm:text-[11px] uppercase bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/60 px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-md font-bold">
               Official Resume
             </span>
             <span className="font-grotesk font-semibold text-xs sm:text-sm tracking-wide text-slate-700 dark:text-slate-200 hidden sm:inline">
@@ -28,22 +28,23 @@ export default function ResumeModal({ isOpen, onClose }) {
             </span>
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-1.5 sm:gap-2">
             <a
               href="/downloads/Tanu_Chaudhary_Resume.pdf"
               download="Tanu_Chaudhary_Resume.pdf"
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-1.5 px-3 py-1.5 bg-slate-200 hover:bg-slate-300 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-800 dark:text-white rounded-lg font-sans text-xs font-bold transition-all shadow-xs"
+              className="flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 bg-slate-200 hover:bg-slate-300 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-800 dark:text-white rounded-lg font-sans text-xs font-bold transition-all shadow-xs"
               title="Download original PDF resume"
             >
               <Download className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
-              <span className="hidden xs:inline">Download PDF</span>
+              <span className="hidden sm:inline">Download PDF</span>
+              <span className="sm:hidden">PDF</span>
             </a>
 
             <button
               onClick={handlePrint}
-              className="flex items-center gap-1.5 px-3.5 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg font-sans text-xs font-bold transition-all shadow-xs"
+              className="flex items-center gap-1.5 px-2.5 sm:px-3.5 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg font-sans text-xs font-bold transition-all shadow-xs"
               title="Print or Save as PDF"
             >
               <Printer className="w-3.5 h-3.5 text-white" />
@@ -52,7 +53,7 @@ export default function ResumeModal({ isOpen, onClose }) {
 
             <button
               onClick={onClose}
-              className="flex items-center justify-center w-8 h-8 bg-slate-200 hover:bg-slate-300 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-800 dark:text-white rounded-lg font-sans transition-all ml-1"
+              className="flex items-center justify-center w-8 h-8 bg-slate-200 hover:bg-slate-300 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-800 dark:text-white rounded-lg font-sans transition-all ml-0.5"
               aria-label="Close Resume Modal"
             >
               <X className="w-4 h-4" />
@@ -63,7 +64,7 @@ export default function ResumeModal({ isOpen, onClose }) {
         {/* Scrollable Printable Resume Content */}
         <div 
           ref={resumeRef} 
-          className="overflow-y-auto p-6 sm:p-10 space-y-6 bg-white dark:bg-[#0A0F17] text-slate-900 dark:text-white print:p-8 print:bg-white print:text-black font-sans"
+          className="overflow-y-auto p-4 sm:p-10 space-y-5 sm:space-y-6 bg-white dark:bg-[#0A0F17] text-slate-900 dark:text-white print:p-8 print:bg-white print:text-black font-sans"
         >
           {/* Header */}
           <div className="border-b border-slate-200 dark:border-slate-800 pb-5 print:border-gray-400">

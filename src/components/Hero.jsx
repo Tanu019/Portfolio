@@ -164,23 +164,23 @@ export default function Hero({ onExploreWork, onConnect, onOpenResume }) {
             </div>
           </motion.div>
 
-          {/* Right Column: Vertical Stacked Metric Cards */}
+          {/* Right Column: 2x2 Metric Grid on Mobile, Vertical Stacked on Desktop */}
           <motion.div 
             initial={{ opacity: 0, x: 30 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.55, delay: 0.15 }}
             className="lg:col-span-3 flex justify-center lg:justify-end w-full"
           >
-            <div className="flex flex-col gap-2.5 sm:gap-3 w-full max-w-[320px] sm:max-w-[340px] lg:max-w-[240px]">
+            <div className="grid grid-cols-2 gap-2.5 sm:gap-3 w-full max-w-sm lg:max-w-[240px] lg:flex lg:flex-col">
               {stats.map((stat, idx) => (
                 <div 
                   key={idx} 
-                  className="bg-white dark:bg-[#111522] rounded-2xl py-3 px-4 sm:py-3.5 sm:px-5 border border-slate-200/80 dark:border-[#1E2536] shadow-xs flex flex-col items-center justify-center text-center transition-all duration-300 hover:border-emerald-500/50 dark:hover:border-emerald-500/40 hover:shadow-md hover:-translate-y-0.5 group"
+                  className="bg-white dark:bg-[#111522] rounded-2xl py-3 px-3.5 sm:py-3.5 sm:px-5 border border-slate-200/80 dark:border-[#1E2536] shadow-xs flex flex-col items-center justify-center text-center transition-all duration-300 hover:border-emerald-500/50 dark:hover:border-emerald-500/40 hover:shadow-md hover:-translate-y-0.5 group"
                 >
-                  <span className="font-grotesk font-extrabold text-2xl sm:text-3xl text-slate-900 dark:text-white tracking-tight group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors">
+                  <span className="font-grotesk font-extrabold text-xl sm:text-2xl lg:text-3xl text-slate-900 dark:text-white tracking-tight group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors">
                     {stat.number}
                   </span>
-                  <span className="font-sans text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 font-medium mt-1 leading-snug">
+                  <span className="font-sans text-[10px] sm:text-xs text-slate-500 dark:text-slate-400 font-medium mt-0.5 sm:mt-1 leading-snug">
                     {stat.label}
                   </span>
                 </div>

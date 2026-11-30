@@ -76,12 +76,12 @@ export default function SkillsSection() {
                 className="group bg-white hover:bg-slate-50 dark:bg-[#111522] dark:hover:bg-[#161B2B] rounded-2xl sm:rounded-3xl border border-slate-200 dark:border-[#1E2536] hover:border-emerald-500/60 dark:hover:border-emerald-500/60 p-6 sm:p-8 transition-all duration-300 flex flex-col md:flex-row md:items-center justify-between gap-6 cursor-pointer shadow-xs hover:shadow-xl hover:shadow-emerald-950/20"
               >
                 {/* Left: Icon & Service Title */}
-                <div className="flex items-center gap-5 min-w-[280px]">
-                  <div className="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-600 dark:bg-emerald-950/40 dark:text-emerald-400 flex items-center justify-center shrink-0 border border-emerald-200 dark:border-emerald-900/40 group-hover:bg-emerald-600 group-hover:text-white group-hover:border-emerald-600 transition-all shadow-xs">
+                <div className="flex items-center gap-4 sm:gap-5 min-w-0 sm:min-w-[280px]">
+                  <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-emerald-50 text-emerald-600 dark:bg-emerald-950/40 dark:text-emerald-400 flex items-center justify-center shrink-0 border border-emerald-200 dark:border-emerald-900/40 group-hover:bg-emerald-600 group-hover:text-white group-hover:border-emerald-600 transition-all shadow-xs">
                     <Icon className="w-5 h-5" />
                   </div>
-                  <div>
-                    <h3 className="font-grotesk font-bold text-lg sm:text-xl text-slate-900 dark:text-white group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors">
+                  <div className="min-w-0">
+                    <h3 className="font-grotesk font-bold text-base sm:text-xl text-slate-900 dark:text-white group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors">
                       {service.title}
                     </h3>
                     <span className="font-mono text-[11px] text-emerald-600 dark:text-emerald-400 font-medium">

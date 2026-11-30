@@ -11,6 +11,7 @@ import ResumeModal from './components/ResumeModal';
 import CommandPalette from './components/CommandPalette';
 import NotFound from './components/NotFound';
 import CustomCursor from './components/CustomCursor';
+import MobileActionBar from './components/MobileActionBar';
 
 export default function App() {
   const [resumeOpen, setResumeOpen] = useState(false);
@@ -164,6 +165,9 @@ export default function App() {
 
       {/* Footer */}
       <Footer onOpenResume={() => setResumeOpen(true)} />
+
+      {/* Floating Bottom Action Bar on Mobile */}
+      <MobileActionBar onOpenResume={() => setResumeOpen(true)} />
 
       {/* Global Resume Modal */}
       <ResumeModal
