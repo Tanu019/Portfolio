@@ -2,13 +2,9 @@ import React, { useState, useEffect } from 'react';
 import { motion, useScroll, useSpring } from 'framer-motion';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
-import AboutSection from './components/AboutSection';
 import SkillsSection from './components/SkillsSection';
 import ProjectShowcase from './components/ProjectShowcase';
-import FinancialQuantSection from './components/FinancialQuantSection';
-import AnalyticsLab from './components/AnalyticsLab';
-import TechnicalSkillsSection from './components/TechnicalSkillsSection';
-import ExperienceEducationSection from './components/ExperienceEducationSection';
+import AboutSection from './components/AboutSection';
 import ContactSection from './components/ContactSection';
 import Footer from './components/Footer';
 import ResumeModal from './components/ResumeModal';
@@ -56,7 +52,7 @@ export default function App() {
     return () => window.removeEventListener('hashchange', scrollToHash);
   }, []);
 
-  // Theme state: defaults to dark matching Deep Navy aesthetic
+  // Theme state: defaults to dark matching Titanium aesthetic
   const [theme, setTheme] = useState(() => {
     if (typeof window !== 'undefined') {
       const saved = localStorage.getItem('theme');
@@ -96,7 +92,7 @@ export default function App() {
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, []);
 
-  // Top scroll progress indicator in Antique Gold & Navy
+  // Top scroll progress indicator (Brushed Silver / Platinum)
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, {
     stiffness: 100,
@@ -125,10 +121,10 @@ export default function App() {
   }
 
   return (
-    <div className="min-h-screen bg-[#FAF8F5] dark:bg-[#080B11] text-slate-900 dark:text-white font-sans selection:bg-navy selection:text-gold transition-colors duration-200 relative overflow-x-hidden max-w-full w-full">
+    <div className="min-h-screen bg-[#F8FAFC] dark:bg-[#08090C] text-slate-900 dark:text-white font-sans selection:bg-emerald-600 selection:text-white transition-colors duration-200 relative overflow-x-hidden max-w-full w-full">
       {/* Top Scroll Progress Bar */}
       <motion.div
-        className="fixed top-0 left-0 right-0 h-1 bg-gradient-to-r from-navy via-gold to-gold-light z-50 origin-left"
+        className="fixed top-0 left-0 right-0 h-1 bg-gradient-to-r from-amber-700 via-amber-500 to-amber-200 z-50 origin-left"
         style={{ scaleX }}
       />
 
@@ -140,29 +136,26 @@ export default function App() {
         onOpenCommandPalette={() => setCommandPaletteOpen(true)}
       />
 
-      {/* SECTION 1: HERO */}
+      {/* Hero Section with Titanium Arch & Stacked Stats */}
       <Hero
-        onExploreWork={() => scrollToSection('financial-models')}
+        onExploreWork={() => scrollToSection('work')}
         onConnect={() => scrollToSection('contact')}
         onOpenResume={() => setResumeOpen(true)}
       />
 
-      {/* SECTION 2: CORE ANALYTICAL & FINANCIAL STACK */}
+      {/* "What do I help" - Horizontal Service Cards */}
       <SkillsSection />
 
-      {/* SECTION 3: FLAGSHIP FINANCIAL & VALUATION MODELS */}
-      <FinancialQuantSection />
-
-      {/* SECTION 4: BI & DATA ANALYTICS CASE STUDIES */}
+      {/* "My recent projects" - Projects Grid */}
       <ProjectShowcase 
         onSelectProjectFromParent={(proj) => setSelectedModalProject(proj)}
         externalSelectedProject={selectedModalProject}
       />
 
-      {/* SECTION 5: EDUCATION, EXPERIENCE & LEADERSHIP */}
-      <ExperienceEducationSection />
+      {/* About Section */}
+      <AboutSection onOpenResume={() => setResumeOpen(true)} />
 
-      {/* SECTION 6: CONTACT & RECRUITER CONNECT */}
+      {/* Contact Section: "Let's talk" */}
       <ContactSection onOpenResume={() => setResumeOpen(true)} />
 
       {/* Footer */}
@@ -181,7 +174,7 @@ export default function App() {
         onOpenResume={() => setResumeOpen(true)}
         onSelectProject={(proj) => {
           setSelectedModalProject(proj);
-          document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' });
+          document.getElementById('work')?.scrollIntoView({ behavior: 'smooth' });
         }}
       />
     </div>

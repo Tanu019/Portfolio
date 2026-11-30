@@ -1,12 +1,12 @@
 import React, { useState } from 'react';
-import {
-  X,
-  ExternalLink,
-  Github,
-  CheckCircle2,
-  BarChart3,
-  Compass,
-  TrendingUp,
+import { 
+  X, 
+  ExternalLink, 
+  Github, 
+  CheckCircle2, 
+  BarChart3, 
+  Compass, 
+  TrendingUp, 
   Sparkles,
   LayoutDashboard,
   Code2,
@@ -23,7 +23,7 @@ export default function ProjectModal({ project, onClose }) {
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 lg:p-10 overflow-y-auto bg-slate-950/70 dark:bg-slate-950/85 backdrop-blur-md animate-fadeIn">
       {/* Modal Container */}
-      <motion.div
+      <motion.div 
         initial={{ opacity: 0, scale: 0.95, y: 20 }}
         animate={{ opacity: 1, scale: 1, y: 0 }}
         exit={{ opacity: 0, scale: 0.95, y: 20 }}
@@ -34,7 +34,7 @@ export default function ProjectModal({ project, onClose }) {
         {/* Modal Top Bar */}
         <div className="bg-slate-100 dark:bg-[#0A0F16] px-4 sm:px-6 py-3 sm:py-4 flex items-center justify-between border-b border-slate-200 dark:border-slate-800">
           <div className="flex items-center gap-2 sm:gap-3">
-            <span className="font-mono text-[11px] sm:text-xs uppercase bg-gold/15 dark:bg-gold/20 text-gold-dark dark:text-gold border border-gold/30 px-2.5 sm:px-3 py-1 rounded-md font-bold">
+            <span className="font-mono text-[11px] sm:text-xs uppercase bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/60 px-2.5 sm:px-3 py-1 rounded-md font-bold">
               Case 0{project.number}
             </span>
             <span className="font-grotesk font-semibold text-xs sm:text-sm tracking-wide text-slate-700 dark:text-slate-200 hidden sm:inline truncate max-w-[200px]">
@@ -47,7 +47,7 @@ export default function ProjectModal({ project, onClose }) {
               <a
                 href={project.fileUrl}
                 download={project.fileName || true}
-                className="flex items-center gap-1.5 px-3 py-1.5 bg-gold hover:bg-gold-dark text-slate-950 rounded-lg font-sans text-xs font-bold transition-all shadow-xs"
+                className="flex items-center gap-1.5 px-3 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg font-sans text-xs font-bold transition-all shadow-xs shadow-emerald-600/30"
                 title={`Download ${project.fileName}`}
               >
                 <Download className="w-3.5 h-3.5" />
@@ -59,12 +59,12 @@ export default function ProjectModal({ project, onClose }) {
                 href={project.liveUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-1.5 px-3 py-1.5 bg-navy hover:bg-navy-700 text-white rounded-lg font-sans text-xs font-bold transition-all shadow-xs border border-gold/40"
+                className="flex items-center gap-1.5 px-3 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg font-sans text-xs font-bold transition-all shadow-xs"
                 title={project.actionLabel || "Live Demo"}
               >
                 <span className="hidden sm:inline">{project.actionLabel || 'Live Demo'}</span>
                 <span className="sm:hidden">{project.actionLabel ? 'App' : 'Demo'}</span>
-                <ExternalLink className="w-3.5 h-3.5 text-gold" />
+                <ExternalLink className="w-3.5 h-3.5" />
               </a>
             )}
             {project.githubUrl && (
@@ -94,40 +94,44 @@ export default function ProjectModal({ project, onClose }) {
         <div className="bg-slate-50 dark:bg-[#0E1520] px-4 sm:px-6 py-2 border-b border-slate-200 dark:border-slate-800 flex items-center gap-1.5 sm:gap-2 overflow-x-auto text-xs font-sans font-semibold scrollbar-none whitespace-nowrap">
           <button
             onClick={() => setActiveTab('overview')}
-            className={`px-3 py-1.5 rounded-lg transition-all flex items-center gap-1.5 shrink-0 ${activeTab === 'overview'
+            className={`px-3 py-1.5 rounded-lg transition-all flex items-center gap-1.5 shrink-0 ${
+              activeTab === 'overview'
                 ? 'bg-white dark:bg-[#182332] text-slate-950 dark:text-white shadow-xs font-bold'
                 : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-200/60 dark:hover:bg-[#182332]'
-              }`}
+            }`}
           >
             <Compass className="w-3.5 h-3.5" />
             <span>Overview</span>
           </button>
           <button
             onClick={() => setActiveTab('visual')}
-            className={`px-3 py-1.5 rounded-lg transition-all flex items-center gap-1.5 shrink-0 ${activeTab === 'visual'
+            className={`px-3 py-1.5 rounded-lg transition-all flex items-center gap-1.5 shrink-0 ${
+              activeTab === 'visual'
                 ? 'bg-white dark:bg-[#182332] text-slate-950 dark:text-white shadow-xs font-bold'
                 : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-200/60 dark:hover:bg-[#182332]'
-              }`}
+            }`}
           >
             <LayoutDashboard className="w-3.5 h-3.5" />
             <span>Breakdown</span>
           </button>
           <button
             onClick={() => setActiveTab('recommendations')}
-            className={`px-3 py-1.5 rounded-lg transition-all flex items-center gap-1.5 shrink-0 ${activeTab === 'recommendations'
+            className={`px-3 py-1.5 rounded-lg transition-all flex items-center gap-1.5 shrink-0 ${
+              activeTab === 'recommendations'
                 ? 'bg-white dark:bg-[#182332] text-slate-950 dark:text-white shadow-xs font-bold'
                 : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-200/60 dark:hover:bg-[#182332]'
-              }`}
+            }`}
           >
             <TrendingUp className="w-3.5 h-3.5" />
             <span>Actions</span>
           </button>
           <button
             onClick={() => setActiveTab('tech')}
-            className={`px-3 py-1.5 rounded-lg transition-all flex items-center gap-1.5 shrink-0 ${activeTab === 'tech'
+            className={`px-3 py-1.5 rounded-lg transition-all flex items-center gap-1.5 shrink-0 ${
+              activeTab === 'tech'
                 ? 'bg-white dark:bg-[#182332] text-slate-950 dark:text-white shadow-xs font-bold'
                 : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-200/60 dark:hover:bg-[#182332]'
-              }`}
+            }`}
           >
             <Code2 className="w-3.5 h-3.5" />
             <span>Tech Stack</span>
@@ -173,9 +177,9 @@ export default function ProjectModal({ project, onClose }) {
                     </a>
                   )}
                 </div>
-                <img
-                  src={project.image}
-                  alt={`${project.title} live interface screenshot`}
+                <img 
+                  src={project.image} 
+                  alt={`${project.title} live interface screenshot`} 
                   className="w-full h-auto max-h-[380px] object-cover object-top"
                   loading="lazy"
                 />
