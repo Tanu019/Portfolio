@@ -7,8 +7,13 @@ import {
   MessageSquare, 
   Search, 
   Sun, 
-  Moon
+  Moon,
+  Phone,
+  Mail,
+  Linkedin,
+  Github
 } from 'lucide-react';
+import { motion, AnimatePresence } from 'framer-motion';
 
 export default function Navbar({ theme, onToggleTheme, onOpenResume, onOpenCommandPalette }) {
   const [scrolled, setScrolled] = useState(false);
@@ -25,6 +30,18 @@ export default function Navbar({ theme, onToggleTheme, onOpenResume, onOpenComma
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
+
+  // Lock body scroll when mobile menu is active
+  useEffect(() => {
+    if (mobileMenuOpen) {
+      document.body.style.overflow = 'hidden';
+    } else {
+      document.body.style.overflow = '';
+    }
+    return () => {
+      document.body.style.overflow = '';
+    };
+  }, [mobileMenuOpen]);
 
   const navLinks = [
     { name: 'About', href: '#about' },
@@ -154,46 +171,105 @@ export default function Navbar({ theme, onToggleTheme, onOpenResume, onOpenComma
         </div>
       </div>
 
-      {/* Mobile Drawer */}
-      {mobileMenuOpen && (
-        <div className="md:hidden bg-white dark:bg-[#0B0E17] text-slate-900 dark:text-white border-b border-slate-200 dark:border-[#1E2536] px-6 py-6 shadow-2xl">
-          <div className="flex flex-col gap-4">
-            {navLinks.map((link) => (
-              <a
-                key={link.name}
-                href={link.href}
-                onClick={() => setMobileMenuOpen(false)}
-                className="font-grotesk font-semibold text-base text-slate-800 dark:text-slate-200 hover:text-emerald-600 dark:hover:text-emerald-400 py-2 border-b border-slate-200 dark:border-[#1E2536]/60 flex items-center justify-between"
-              >
-                <span>{link.name}</span>
-                <ArrowUpRight className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
-              </a>
-            ))}
+      {/* Mobile Drawer with Backdrop Blur and Direct Contact Channels */}
+      <AnimatePresence>
+        {mobileMenuOpen && (
+          <>
+            {/* Backdrop Dimming Layer */}
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              onClick={() => setMobileMenuOpen(false)}
+              className="md:hidden fixed inset-0 top-[60px] bg-slate-950/60 backdrop-blur-xs z-40"
+            />
 
-            <div className="pt-2 flex flex-col gap-2.5">
-              <button
-                onClick={() => {
-                  setMobileMenuOpen(false);
-                  onOpenCommandPalette();
-                }}
-                className="flex items-center justify-center gap-2 w-full py-3 bg-slate-100 dark:bg-[#121620] text-slate-800 dark:text-slate-200 font-sans text-xs font-semibold rounded-full border border-slate-200 dark:border-[#1E2536]"
-              >
-                <Search className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
-                <span>Search Portfolio (⌘K)</span>
-              </button>
+            {/* Slide Down Menu Panel */}
+            <motion.div
+              initial={{ opacity: 0, y: -12 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -12 }}
+              transition={{ duration: 0.2, ease: 'easeOut' }}
+              className="md:hidden fixed top-[60px] left-0 right-0 bg-white dark:bg-[#0B0E17] text-slate-900 dark:text-white border-b border-slate-200 dark:border-[#1E2536] px-6 py-6 shadow-2xl z-50 max-h-[calc(100vh-60px)] overflow-y-auto"
+            >
+              <div className="flex flex-col gap-4">
+                {navLinks.map((link) => (
+                  <a
+                    key={link.name}
+                    href={link.href}
+                    onClick={() => setMobileMenuOpen(false)}
+                    className="font-grotesk font-semibold text-base text-slate-800 dark:text-slate-200 hover:text-emerald-600 dark:hover:text-emerald-400 py-2 border-b border-slate-200 dark:border-[#1E2536]/60 flex items-center justify-between"
+                  >
+                    <span>{link.name}</span>
+                    <ArrowUpRight className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
+                  </a>
+                ))}
 
-              <a
-                href="#contact"
-                onClick={() => setMobileMenuOpen(false)}
-                className="flex items-center justify-center gap-2 w-full py-3.5 bg-emerald-600 hover:bg-emerald-700 text-white font-sans font-bold text-sm rounded-full shadow-lg shadow-emerald-600/30"
-              >
-                <MessageSquare className="w-4 h-4" />
-                <span>Let's talk</span>
-              </a>
-            </div>
-          </div>
-        </div>
-      )}
+                <div className="pt-2 flex flex-col gap-2.5">
+                  <button
+                    onClick={() => {
+                      setMobileMenuOpen(false);
+                      onOpenCommandPalette();
+                    }}
+                    className="flex items-center justify-center gap-2 w-full py-3 bg-slate-100 dark:bg-[#121620] text-slate-800 dark:text-slate-200 font-sans text-xs font-semibold rounded-full border border-slate-200 dark:border-[#1E2536] active:scale-95 transition-transform"
+                  >
+                    <Search className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
+                    <span>Search Portfolio (⌘K)</span>
+                  </button>
+
+                  <a
+                    href="#contact"
+                    onClick={() => setMobileMenuOpen(false)}
+                    className="flex items-center justify-center gap-2 w-full py-3.5 bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white font-sans font-bold text-sm rounded-full shadow-lg shadow-emerald-600/30 transition-all"
+                  >
+                    <MessageSquare className="w-4 h-4" />
+                    <span>Let's talk</span>
+                  </a>
+                </div>
+
+                {/* Direct 1-Tap Mobile Channels */}
+                <div className="pt-4 border-t border-slate-200 dark:border-[#1E2536] flex items-center justify-between text-xs text-slate-500">
+                  <span className="font-sans font-medium text-[11px] text-slate-500 dark:text-slate-400">Direct Contact:</span>
+                  <div className="flex items-center gap-2.5">
+                    <a
+                      href="tel:+918931075330"
+                      className="w-9 h-9 rounded-full bg-slate-100 dark:bg-[#141A29] border border-slate-200 dark:border-slate-800 flex items-center justify-center text-slate-700 dark:text-slate-300 hover:bg-emerald-600 hover:text-white dark:hover:bg-emerald-600 dark:hover:text-white transition-all shadow-xs"
+                      title="Call Tanu directly"
+                    >
+                      <Phone className="w-4 h-4" />
+                    </a>
+                    <a
+                      href="mailto:ctanu608@gmail.com"
+                      className="w-9 h-9 rounded-full bg-slate-100 dark:bg-[#141A29] border border-slate-200 dark:border-slate-800 flex items-center justify-center text-slate-700 dark:text-slate-300 hover:bg-emerald-600 hover:text-white dark:hover:bg-emerald-600 dark:hover:text-white transition-all shadow-xs"
+                      title="Email Tanu directly"
+                    >
+                      <Mail className="w-4 h-4" />
+                    </a>
+                    <a
+                      href="https://www.linkedin.com/in/tanu-chaudhary-380863276"
+                      target="_blank"
+                      rel="noreferrer"
+                      className="w-9 h-9 rounded-full bg-slate-100 dark:bg-[#141A29] border border-slate-200 dark:border-slate-800 flex items-center justify-center text-slate-700 dark:text-slate-300 hover:bg-emerald-600 hover:text-white dark:hover:bg-emerald-600 dark:hover:text-white transition-all shadow-xs"
+                      title="LinkedIn Profile"
+                    >
+                      <Linkedin className="w-4 h-4" />
+                    </a>
+                    <a
+                      href="https://github.com/Tanu019"
+                      target="_blank"
+                      rel="noreferrer"
+                      className="w-9 h-9 rounded-full bg-slate-100 dark:bg-[#141A29] border border-slate-200 dark:border-slate-800 flex items-center justify-center text-slate-700 dark:text-slate-300 hover:bg-emerald-600 hover:text-white dark:hover:bg-emerald-600 dark:hover:text-white transition-all shadow-xs"
+                      title="GitHub Profile"
+                    >
+                      <Github className="w-4 h-4" />
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </motion.div>
+          </>
+        )}
+      </AnimatePresence>
     </header>
   );
 }

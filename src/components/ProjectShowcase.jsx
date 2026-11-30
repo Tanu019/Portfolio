@@ -397,7 +397,7 @@ export default function ProjectShowcase({ onSelectProjectFromParent, externalSel
                         target="_blank"
                         rel="noopener noreferrer"
                         onClick={(e) => e.stopPropagation()}
-                        className="font-sans text-xs font-bold text-white bg-gradient-to-r from-amber-600 to-amber-500 hover:from-amber-700 hover:to-amber-600 dark:from-[#B58448] dark:to-[#9B6D36] px-3.5 py-1.5 rounded-full shadow-xs flex items-center gap-1.5 transition-all hover:scale-[1.02]"
+                        className="font-sans text-xs font-bold text-white bg-gradient-to-r from-amber-600 to-amber-500 hover:from-amber-700 hover:to-amber-600 dark:from-[#B58448] dark:to-[#9B6D36] px-3.5 py-1.5 rounded-full shadow-xs flex items-center gap-1.5 transition-all active:scale-95 hover:scale-[1.02]"
                         title={project.actionLabel || "Open Live Application"}
                       >
                         <ExternalLink className="w-3.5 h-3.5" />

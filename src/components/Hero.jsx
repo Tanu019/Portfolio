@@ -148,8 +148,16 @@ export default function Hero({ onExploreWork, onConnect, onOpenResume }) {
               <div className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-slate-400/30 dark:from-[#08090C] to-transparent pointer-events-none" />
             </div>
 
+            {/* Live Availability Badge */}
+            <div className="mt-3.5 flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white dark:bg-[#111522] border border-slate-200 dark:border-[#1E2536] shadow-xs z-10">
+              <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse shrink-0" />
+              <span className="font-sans text-[11px] font-semibold text-slate-700 dark:text-slate-300">
+                Open to Business & Data Analyst Roles
+              </span>
+            </div>
+
             {/* Mouse Scroll Down Icon beneath portrait */}
-            <div className="mt-4 flex flex-col items-center gap-1 z-10">
+            <div className="mt-3 flex flex-col items-center gap-1 z-10">
               <a
                 href="#services"
                 className="w-7 h-11 rounded-full border-2 border-slate-300 hover:border-emerald-600 dark:border-slate-700 dark:hover:border-emerald-400 flex items-start justify-center p-1.5 transition-colors"
