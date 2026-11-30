@@ -1,19 +1,13 @@
 import React, { useState } from 'react';
-import { 
-  ArrowUpRight, 
-  ExternalLink, 
-  Download, 
-  FileSpreadsheet, 
-  Sparkles, 
-  Terminal, 
-  Bot, 
-  TrendingUp, 
-  CheckCircle2, 
-  Layers, 
-  Database,
-  BarChart3,
-  Calendar,
-  Zap
+import {
+  ArrowUpRight,
+  ExternalLink,
+  Download,
+  FileSpreadsheet,
+  Sparkles,
+  Terminal,
+  Bot,
+  CheckCircle2
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { projectsData } from '../data/projectsData';
@@ -41,8 +35,8 @@ export default function ProjectShowcase({ onSelectProjectFromParent, externalSel
   const activeModalProject = selectedProject || externalSelectedProject;
 
   return (
-    <section 
-      id="work" 
+    <section
+      id="work"
       className="py-16 sm:py-24 bg-[#F8FAFC] dark:bg-[#08090C] text-slate-900 dark:text-white relative border-t border-slate-200 dark:border-[#1E2536] transition-colors duration-200 overflow-hidden"
     >
       {/* Ambient background glow accents */}
@@ -50,11 +44,11 @@ export default function ProjectShowcase({ onSelectProjectFromParent, externalSel
       <div className="absolute bottom-1/4 -right-48 w-96 h-96 bg-blue-500/5 dark:bg-emerald-500/5 rounded-full blur-3xl pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        
+
         {/* Section Header: Redesigned with guaranteed single-row filter bar */}
         <div className="mb-12 sm:mb-16">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-6 border-b border-slate-200 dark:border-[#1E2536]">
-            
+
             {/* Title & Description */}
             <div className="max-w-2xl">
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/10 border border-amber-500/20 dark:bg-[#DEC396]/10 dark:border-[#DEC396]/20 mb-3.5">
@@ -81,11 +75,10 @@ export default function ProjectShowcase({ onSelectProjectFromParent, externalSel
                     <button
                       key={cat.id}
                       onClick={() => setFilter(cat.id)}
-                      className={`relative px-3.5 sm:px-4 py-2 rounded-full font-sans text-xs font-semibold tracking-wide transition-all duration-200 shrink-0 flex items-center gap-1.5 select-none ${
-                        isActive
+                      className={`relative px-3.5 sm:px-4 py-2 rounded-full font-sans text-xs font-semibold tracking-wide transition-all duration-200 shrink-0 flex items-center gap-1.5 select-none ${isActive
                           ? 'text-white font-bold'
                           : 'text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white'
-                      }`}
+                        }`}
                     >
                       {isActive && (
                         <motion.div
@@ -95,12 +88,11 @@ export default function ProjectShowcase({ onSelectProjectFromParent, externalSel
                         />
                       )}
                       <span className="relative z-10">{cat.label}</span>
-                      <span 
-                        className={`relative z-10 text-[10px] font-mono px-1.5 py-0.2 rounded-full ${
-                          isActive 
-                            ? 'bg-black/20 text-white' 
+                      <span
+                        className={`relative z-10 text-[10px] font-mono px-1.5 py-0.2 rounded-full ${isActive
+                            ? 'bg-black/20 text-white'
                             : 'bg-slate-200 dark:bg-[#1A2030] text-slate-500 dark:text-slate-400'
-                        }`}
+                          }`}
                       >
                         {cat.count}
                       </span>
@@ -128,10 +120,10 @@ export default function ProjectShowcase({ onSelectProjectFromParent, externalSel
                 className="group bg-white hover:bg-slate-50/80 dark:bg-[#101420] dark:hover:bg-[#131929] rounded-2xl sm:rounded-3xl border border-slate-200 dark:border-[#1E2536] hover:border-amber-500/50 dark:hover:border-[#DEC396]/40 p-5 sm:p-6 shadow-sm hover:shadow-2xl hover:shadow-amber-500/5 dark:hover:shadow-[#DEC396]/5 transition-all duration-300 flex flex-col justify-between cursor-pointer relative overflow-hidden"
               >
                 <div>
-                  
+
                   {/* Visual Preview Container */}
                   <div className="w-full h-56 sm:h-60 rounded-xl sm:rounded-2xl bg-gradient-to-br from-slate-100 via-slate-50 to-slate-200 dark:from-[#0B0E17] dark:via-[#0E1320] dark:to-[#141A2B] border border-slate-200/90 dark:border-[#1E2536] flex flex-col justify-between relative overflow-hidden mb-5 group-hover:border-amber-500/40 dark:group-hover:border-[#DEC396]/30 transition-all duration-300">
-                    
+
                     {/* Window Title Bar Mockup */}
                     <div className="flex items-center justify-between px-3.5 py-2.5 bg-slate-200/60 dark:bg-[#070A11]/70 border-b border-slate-200 dark:border-[#1E2536] backdrop-blur-xs z-20">
                       <div className="flex items-center gap-1.5">
@@ -160,8 +152,8 @@ export default function ProjectShowcase({ onSelectProjectFromParent, externalSel
                       {project.id === 'case-craft' && project.image && (
                         <>
                           <div className="absolute inset-0 z-0 overflow-hidden">
-                            <img 
-                              src={project.image} 
+                            <img
+                              src={project.image}
                               alt="Case Craft Live Platform Interface"
                               className="w-full h-full object-cover object-top opacity-60 dark:opacity-45 group-hover:opacity-75 dark:group-hover:opacity-65 group-hover:scale-105 transition-all duration-500"
                               loading="lazy"
@@ -299,7 +291,7 @@ export default function ProjectShowcase({ onSelectProjectFromParent, externalSel
                             <div className="font-mono text-[9px] text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-[#141A28] px-2 py-1 rounded border border-slate-200/60 dark:border-slate-800 truncate">
                               <span className="text-amber-600 dark:text-[#DEC396]">SELECT</span> category, SUM(rev) <span className="text-amber-600 dark:text-[#DEC396]">FROM</span> orders...
                             </div>
-                            
+
                             <div className="space-y-1">
                               <div className="flex justify-between text-[8px] font-mono text-slate-500">
                                 <span>Ad-Hoc Request Volume</span>
@@ -358,8 +350,8 @@ export default function ProjectShowcase({ onSelectProjectFromParent, externalSel
                   {project.featureTags && (
                     <div className="flex flex-wrap gap-1.5 mb-4">
                       {project.featureTags.slice(0, 4).map((tag, tIdx) => (
-                        <span 
-                          key={tIdx} 
+                        <span
+                          key={tIdx}
                           className="text-[10px] font-mono px-2 py-0.5 rounded-md bg-slate-100 dark:bg-[#151B2B] text-slate-600 dark:text-slate-300 border border-slate-200/90 dark:border-[#222B3F]"
                         >
                           {tag}

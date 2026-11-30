@@ -1,12 +1,12 @@
 import React, { useState } from 'react';
-import { 
-  X, 
-  ExternalLink, 
-  Github, 
-  CheckCircle2, 
-  BarChart3, 
-  Compass, 
-  TrendingUp, 
+import {
+  X,
+  ExternalLink,
+  Github,
+  CheckCircle2,
+  BarChart3,
+  Compass,
+  TrendingUp,
   Sparkles,
   LayoutDashboard,
   Code2,
@@ -23,7 +23,7 @@ export default function ProjectModal({ project, onClose }) {
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-6 lg:p-10 overflow-y-auto bg-slate-950/70 dark:bg-slate-950/85 backdrop-blur-md animate-fadeIn">
       {/* Modal Container */}
-      <motion.div 
+      <motion.div
         initial={{ opacity: 0, scale: 0.95, y: 20 }}
         animate={{ opacity: 1, scale: 1, y: 0 }}
         exit={{ opacity: 0, scale: 0.95, y: 20 }}
@@ -94,44 +94,40 @@ export default function ProjectModal({ project, onClose }) {
         <div className="bg-slate-50 dark:bg-[#0E1520] px-4 sm:px-6 py-2 border-b border-slate-200 dark:border-slate-800 flex items-center gap-1.5 sm:gap-2 overflow-x-auto text-xs font-sans font-semibold scrollbar-none whitespace-nowrap">
           <button
             onClick={() => setActiveTab('overview')}
-            className={`px-3 py-1.5 rounded-lg transition-all flex items-center gap-1.5 shrink-0 ${
-              activeTab === 'overview'
+            className={`px-3 py-1.5 rounded-lg transition-all flex items-center gap-1.5 shrink-0 ${activeTab === 'overview'
                 ? 'bg-white dark:bg-[#182332] text-slate-950 dark:text-white shadow-xs font-bold'
                 : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-200/60 dark:hover:bg-[#182332]'
-            }`}
+              }`}
           >
             <Compass className="w-3.5 h-3.5" />
             <span>Overview</span>
           </button>
           <button
             onClick={() => setActiveTab('visual')}
-            className={`px-3 py-1.5 rounded-lg transition-all flex items-center gap-1.5 shrink-0 ${
-              activeTab === 'visual'
+            className={`px-3 py-1.5 rounded-lg transition-all flex items-center gap-1.5 shrink-0 ${activeTab === 'visual'
                 ? 'bg-white dark:bg-[#182332] text-slate-950 dark:text-white shadow-xs font-bold'
                 : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-200/60 dark:hover:bg-[#182332]'
-            }`}
+              }`}
           >
             <LayoutDashboard className="w-3.5 h-3.5" />
             <span>Breakdown</span>
           </button>
           <button
             onClick={() => setActiveTab('recommendations')}
-            className={`px-3 py-1.5 rounded-lg transition-all flex items-center gap-1.5 shrink-0 ${
-              activeTab === 'recommendations'
+            className={`px-3 py-1.5 rounded-lg transition-all flex items-center gap-1.5 shrink-0 ${activeTab === 'recommendations'
                 ? 'bg-white dark:bg-[#182332] text-slate-950 dark:text-white shadow-xs font-bold'
                 : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-200/60 dark:hover:bg-[#182332]'
-            }`}
+              }`}
           >
             <TrendingUp className="w-3.5 h-3.5" />
             <span>Actions</span>
           </button>
           <button
             onClick={() => setActiveTab('tech')}
-            className={`px-3 py-1.5 rounded-lg transition-all flex items-center gap-1.5 shrink-0 ${
-              activeTab === 'tech'
+            className={`px-3 py-1.5 rounded-lg transition-all flex items-center gap-1.5 shrink-0 ${activeTab === 'tech'
                 ? 'bg-white dark:bg-[#182332] text-slate-950 dark:text-white shadow-xs font-bold'
                 : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-200/60 dark:hover:bg-[#182332]'
-            }`}
+              }`}
           >
             <Code2 className="w-3.5 h-3.5" />
             <span>Tech Stack</span>
@@ -177,9 +173,9 @@ export default function ProjectModal({ project, onClose }) {
                     </a>
                   )}
                 </div>
-                <img 
-                  src={project.image} 
-                  alt={`${project.title} live interface screenshot`} 
+                <img
+                  src={project.image}
+                  alt={`${project.title} live interface screenshot`}
                   className="w-full h-auto max-h-[380px] object-cover object-top"
                   loading="lazy"
                 />

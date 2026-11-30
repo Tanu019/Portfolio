@@ -1,14 +1,11 @@
-import React, { useState, useEffect } from 'react';
-import { 
-  Mail, 
+import React from 'react';
+import {
+  Mail,
   Phone,
-  Linkedin, 
-  Github, 
-  ArrowUpRight, 
-  FileText, 
-  Mouse,
-  Sparkles,
-  ChevronDown
+  Linkedin,
+  Github,
+  FileText,
+  Sparkles
 } from 'lucide-react';
 import { motion } from 'framer-motion';
 
@@ -23,15 +20,15 @@ export default function Hero({ onExploreWork, onConnect, onOpenResume }) {
 
   return (
     <section id="hero" className="relative min-h-0 bg-[#F8FAFC] dark:bg-[#08090C] text-slate-900 dark:text-white overflow-hidden pt-24 sm:pt-28 pb-10 sm:pb-14 flex flex-col justify-center transition-colors duration-200">
-      
+
       {/* Subtle emerald ambient backlight glow */}
       <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[600px] h-[600px] bg-emerald-500/5 dark:bg-emerald-600/10 rounded-full blur-3xl pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full z-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
-          
+
           {/* Left Column: Hello Welcome + I'm Tanu + Hire Me + Follow Me */}
-          <motion.div 
+          <motion.div
             initial={{ opacity: 0, x: -30 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.55 }}
@@ -126,7 +123,7 @@ export default function Hero({ onExploreWork, onConnect, onOpenResume }) {
           </motion.div>
 
           {/* Center Column: Sculpted Titanium & Emerald Arch with Portrait */}
-          <motion.div 
+          <motion.div
             initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.6, delay: 0.1 }}
@@ -138,12 +135,12 @@ export default function Hero({ onExploreWork, onConnect, onOpenResume }) {
 
             {/* The Sculpted Arch Backdrop */}
             <div className="w-[260px] sm:w-[310px] h-[350px] sm:h-[420px] bg-gradient-to-b from-slate-200 via-slate-100 to-slate-200 dark:from-[#1E293B] dark:via-[#0F172A] dark:to-[#08090C] rounded-t-full rounded-b-[48px] overflow-hidden relative shadow-2xl flex items-end justify-center z-10 border-2 border-slate-300 dark:border-slate-700/60 shadow-emerald-950/20">
-              <img 
-                src="/profile.jpg" 
-                alt="Tanu Chaudhary" 
+              <img
+                src="/profile.jpg"
+                alt="Tanu Chaudhary"
                 className="w-full h-full object-cover object-[center_12%] scale-105 hover:scale-110 transition-transform duration-500"
               />
-              
+
               {/* Subtle bottom gradient overlay for smooth integration */}
               <div className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-slate-400/30 dark:from-[#08090C] to-transparent pointer-events-none" />
             </div>
@@ -163,7 +160,7 @@ export default function Hero({ onExploreWork, onConnect, onOpenResume }) {
                 className="w-7 h-11 rounded-full border-2 border-slate-300 hover:border-emerald-600 dark:border-slate-700 dark:hover:border-emerald-400 flex items-start justify-center p-1.5 transition-colors"
                 title="Scroll down"
               >
-                <motion.div 
+                <motion.div
                   animate={{ y: [0, 10, 0] }}
                   transition={{ duration: 1.5, repeat: Infinity, ease: 'easeInOut' }}
                   className="w-1.5 h-2 bg-emerald-600 dark:bg-emerald-400 rounded-full"
@@ -173,7 +170,7 @@ export default function Hero({ onExploreWork, onConnect, onOpenResume }) {
           </motion.div>
 
           {/* Right Column: 2x2 Metric Grid on Mobile, Vertical Stacked on Desktop */}
-          <motion.div 
+          <motion.div
             initial={{ opacity: 0, x: 30 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.55, delay: 0.15 }}
@@ -181,8 +178,8 @@ export default function Hero({ onExploreWork, onConnect, onOpenResume }) {
           >
             <div className="grid grid-cols-2 gap-2.5 sm:gap-3 w-full max-w-sm lg:max-w-[240px] lg:flex lg:flex-col">
               {stats.map((stat, idx) => (
-                <div 
-                  key={idx} 
+                <div
+                  key={idx}
                   className="bg-white dark:bg-[#111522] rounded-2xl py-3 px-3.5 sm:py-3.5 sm:px-5 border border-slate-200/80 dark:border-[#1E2536] shadow-xs flex flex-col items-center justify-center text-center transition-all duration-300 hover:border-emerald-500/50 dark:hover:border-emerald-500/40 hover:shadow-md hover:-translate-y-0.5 group"
                 >
                   <span className="font-grotesk font-extrabold text-xl sm:text-2xl lg:text-3xl text-slate-900 dark:text-white tracking-tight group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors">
