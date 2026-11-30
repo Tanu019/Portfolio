@@ -10,6 +10,7 @@ import Footer from './components/Footer';
 import ResumeModal from './components/ResumeModal';
 import CommandPalette from './components/CommandPalette';
 import NotFound from './components/NotFound';
+import CustomCursor from './components/CustomCursor';
 
 export default function App() {
   const [resumeOpen, setResumeOpen] = useState(false);
@@ -52,14 +53,14 @@ export default function App() {
     return () => window.removeEventListener('hashchange', scrollToHash);
   }, []);
 
-  // Theme state: defaults to dark matching Titanium aesthetic
+  // Theme state: defaults to light mode
   const [theme, setTheme] = useState(() => {
     if (typeof window !== 'undefined') {
       const saved = localStorage.getItem('theme');
       if (saved) return saved;
-      return 'dark';
+      return 'light';
     }
-    return 'dark';
+    return 'light';
   });
 
   useEffect(() => {
@@ -122,6 +123,9 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-[#F8FAFC] dark:bg-[#08090C] text-slate-900 dark:text-white font-sans selection:bg-emerald-600 selection:text-white transition-colors duration-200 relative overflow-x-hidden max-w-full w-full">
+      {/* Interactive Fluid Cursor for Desktop */}
+      <CustomCursor />
+
       {/* Top Scroll Progress Bar */}
       <motion.div
         className="fixed top-0 left-0 right-0 h-1 bg-gradient-to-r from-amber-700 via-amber-500 to-amber-200 z-50 origin-left"
