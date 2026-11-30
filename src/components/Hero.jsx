@@ -9,7 +9,7 @@ import {
 } from 'lucide-react';
 import { motion } from 'framer-motion';
 
-export default function Hero({ onExploreWork, onConnect, onOpenResume }) {
+function Hero({ onExploreWork, onConnect, onOpenResume }) {
 
   const stats = [
     { number: '4+', label: 'Projects Completed' },
@@ -198,3 +198,5 @@ export default function Hero({ onExploreWork, onConnect, onOpenResume }) {
     </section>
   );
 }
+
+export default Hero;

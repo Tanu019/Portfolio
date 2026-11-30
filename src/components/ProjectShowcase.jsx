@@ -13,7 +13,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { projectsData } from '../data/projectsData';
 import ProjectModal from './ProjectModal';
 
-export default function ProjectShowcase({ onSelectProjectFromParent, externalSelectedProject }) {
+function ProjectShowcase({ onSelectProjectFromParent, externalSelectedProject }) {
   const [selectedProject, setSelectedProject] = useState(null);
   const [filter, setFilter] = useState('ALL');
 
@@ -424,3 +424,5 @@ export default function ProjectShowcase({ onSelectProjectFromParent, externalSel
     </section>
   );
 }
+
+export default ProjectShowcase;
