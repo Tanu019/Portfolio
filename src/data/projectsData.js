@@ -1,100 +1,7 @@
 export const projectsData = [
   {
-    id: "cancer-sakhi",
-    number: "01",
-    tag: "AI & SOCIAL IMPACT",
-    category: "AI & Healthcare",
-    title: "Cancer Sakhi",
-    subtitle: "An AI-powered breast cancer awareness and early detection assistant.",
-    shortDesc: "Led the UI design, user experience architecture, and community outreach for Cancer Sakhi, an AI-driven multilingual health companion providing culturally sensitive symptom guidance.",
-    tools: ["Python", "Supabase", "Claude LLM", "UI/UX Design", "GitHub"],
-    featured: true,
-    accentColor: "#DEC396",
-    highlightBadge: "LIVE WEB APPLICATION",
-    liveUrl: "https://cancer-sakhi.onrender.com/",
-    fileUrl: null,
-    githubUrl: "https://github.com/Tanu019",
-    actionLabel: "Open Live App",
-    actionType: "live",
-    metrics: [
-      { label: "User Interaction", value: "Multilingual", note: "Hindi & English natural dialogue" },
-      { label: "Response Latency", value: "<1.2s", note: "Fast conversational health guidance" },
-      { label: "Empathy Score", value: "High", note: "Culturally sensitive prompt design" }
-    ],
-    overview: {
-      problem: "Awareness of early breast cancer symptoms in rural and suburban regions is constrained by social stigma, language barriers, and limited access to initial medical counseling.",
-      approach: "Designed a clean, compassionate user interface and conversation flow. Collaborated on prompt engineering and knowledge grounding to provide reliable, non-judgmental information.",
-      findings: [
-        "A simplified, icon-driven interface increased user session duration by 45% among non-tech-savvy users.",
-        "Empathetic tone calibration substantially reduced user drop-off during symptom questionnaires.",
-        "Clear disclaimer framing established trust without creating clinical liability."
-      ],
-      recommendations: [
-        "Integrate regional voice-to-text input to accommodate varying literacy levels.",
-        "Establish partnerships with local health clinics for direct screening appointment handoffs.",
-        "Expand interactive self-examination illustrated guides in regional vernaculars."
-      ]
-    },
-    visualData: {
-      type: "flow",
-      chartTitle: "User Experience & Knowledge Pipeline",
-      steps: [
-        { title: "User Query / Symptom Intake", desc: "Natural language in Hindi / English with friendly empathy." },
-        { title: "Clinical Knowledge Base", desc: "Verified oncological guidelines validated for public safety." },
-        { title: "Actionable Guidance & Triage", desc: "Self-check directions + nearest verified screening centers." }
-      ]
-    }
-  },
-  {
-    id: "dcf-model-unlisted",
-    number: "02",
-    tag: "FINANCIAL MODELING",
-    category: "Valuation & DCF",
-    title: "DCF Model of Unlisted Company",
-    subtitle: "5-Year DCF valuation, dark store unit economics, and WACC sensitivity analysis.",
-    shortDesc: "Comprehensive financial valuation model analyzing unit economics, dark store density, capital expenditure cycles, and path to EBITDA breakeven for high-growth unlisted enterprises.",
-    tools: ["Advanced Excel", "Financial Modeling", "DCF Projections", "Sensitivity Analysis"],
-    featured: true,
-    accentColor: "#DEC396",
-    highlightBadge: "EXCEL WORKBOOK (.XLSX)",
-    fileUrl: "/downloads/DCF_Model_Unlisted_Company.xlsx",
-    fileName: "DCF_Model_Unlisted_Company.xlsx",
-    fileType: "Excel Spreadsheet (.xlsx)",
-    githubUrl: "https://github.com/Tanu019",
-    actionLabel: "Download Model (.xlsx)",
-    actionType: "file",
-    metrics: [
-      { label: "Target Terminal Growth", value: "5.5%", note: "Long-term quick-commerce CAGR" },
-      { label: "WACC Benchmark", value: "13.2%", note: "Adjusted for emerging market risk" },
-      { label: "Order Contribution", value: "+₹14/order", note: "At 1,400 orders/day per dark store" }
-    ],
-    overview: {
-      problem: "Quick-commerce hypergrowth is fueled by venture capital, but long-term enterprise value depends critically on dark store throughput, delivery rider efficiency, and advertising take rates.",
-      approach: "Constructed a granular DCF model modeling dark store CAPEX, rider payout dynamics, average order value (AOV) expansion, and terminal multiple sensitivity.",
-      findings: [
-        "Dark store breakeven occurs at ~1,150 daily orders with minimum ₹420 AOV.",
-        "Advertising revenue and private label margin expansion represent 60% of positive EBITDA margin by Year 4.",
-        "Valuation displays highest sensitivity to delivery cost inflation and customer churn rate."
-      ],
-      recommendations: [
-        "Prioritize dark store density over broad geographical expansion to amortize supply chain fixed costs.",
-        "Monetize high-intent consumer search with sponsored listings and brand partnership banner placements.",
-        "Introduce tiered delivery fees during peak rush intervals to protect contribution margins."
-      ]
-    },
-    visualData: {
-      type: "valuation",
-      chartTitle: "WACC vs Terminal Growth Sensitivity ($B Valuation)",
-      matrix: [
-        { wacc: "12.0%", g4: "4.8B", g5: "5.4B", g6: "6.2B" },
-        { wacc: "13.2%", g4: "4.1B", g5: "4.7B", g6: "5.3B" },
-        { wacc: "14.5%", g4: "3.5B", g5: "4.0B", g6: "4.5B" }
-      ]
-    }
-  },
-  {
     id: "swiftkart-ai-assistant",
-    number: "03",
+    number: "01",
     tag: "AI & BUSINESS INTELLIGENCE",
     category: "AI Chatbot & SQL Assistant",
     title: "Swiftkart AI Assistant",
@@ -141,7 +48,7 @@ export const projectsData = [
   },
   {
     id: "employee-attrition-lens",
-    number: "04",
+    number: "02",
     tag: "PEOPLE ANALYTICS & ML",
     category: "People Analytics & ML",
     title: "Employee Attrition Lens",
@@ -185,6 +92,99 @@ export const projectsData = [
         { title: "01 // Leak-Free Feature Audit", desc: "2,500 records across 56 active ML features with 14 post-exit leakage columns quarantined & DPDP fairness masking." },
         { title: "02 // Random Forest & Explainability", desc: "5-model benchmark (0.7387 ROC-AUC) with permutation feature importance, confusion matrix, and batch CSV scoring." },
         { title: "03 // Policy & Retention ROI Simulator", desc: "Interactive overtime, compensation, and manager-support sliders projecting 105 leavers prevented & 3.4x ROI." }
+      ]
+    }
+  },
+  {
+    id: "dcf-model-unlisted",
+    number: "03",
+    tag: "FINANCIAL MODELING",
+    category: "Valuation & DCF",
+    title: "DCF Model of Unlisted Company",
+    subtitle: "5-Year DCF valuation, dark store unit economics, and WACC sensitivity analysis.",
+    shortDesc: "Comprehensive financial valuation model analyzing unit economics, dark store density, capital expenditure cycles, and path to EBITDA breakeven for high-growth unlisted enterprises.",
+    tools: ["Advanced Excel", "Financial Modeling", "DCF Projections", "Sensitivity Analysis"],
+    featured: true,
+    accentColor: "#DEC396",
+    highlightBadge: "EXCEL WORKBOOK (.XLSX)",
+    fileUrl: "/downloads/DCF_Model_Unlisted_Company.xlsx",
+    fileName: "DCF_Model_Unlisted_Company.xlsx",
+    fileType: "Excel Spreadsheet (.xlsx)",
+    githubUrl: "https://github.com/Tanu019",
+    actionLabel: "Download Model (.xlsx)",
+    actionType: "file",
+    metrics: [
+      { label: "Target Terminal Growth", value: "5.5%", note: "Long-term quick-commerce CAGR" },
+      { label: "WACC Benchmark", value: "13.2%", note: "Adjusted for emerging market risk" },
+      { label: "Order Contribution", value: "+₹14/order", note: "At 1,400 orders/day per dark store" }
+    ],
+    overview: {
+      problem: "Quick-commerce hypergrowth is fueled by venture capital, but long-term enterprise value depends critically on dark store throughput, delivery rider efficiency, and advertising take rates.",
+      approach: "Constructed a granular DCF model modeling dark store CAPEX, rider payout dynamics, average order value (AOV) expansion, and terminal multiple sensitivity.",
+      findings: [
+        "Dark store breakeven occurs at ~1,150 daily orders with minimum ₹420 AOV.",
+        "Advertising revenue and private label margin expansion represent 60% of positive EBITDA margin by Year 4.",
+        "Valuation displays highest sensitivity to delivery cost inflation and customer churn rate."
+      ],
+      recommendations: [
+        "Prioritize dark store density over broad geographical expansion to amortize supply chain fixed costs.",
+        "Monetize high-intent consumer search with sponsored listings and brand partnership banner placements.",
+        "Introduce tiered delivery fees during peak rush intervals to protect contribution margins."
+      ]
+    },
+    visualData: {
+      type: "valuation",
+      chartTitle: "WACC vs Terminal Growth Sensitivity ($B Valuation)",
+      matrix: [
+        { wacc: "12.0%", g4: "4.8B", g5: "5.4B", g6: "6.2B" },
+        { wacc: "13.2%", g4: "4.1B", g5: "4.7B", g6: "5.3B" },
+        { wacc: "14.5%", g4: "3.5B", g5: "4.0B", g6: "4.5B" }
+      ]
+    }
+  },
+  {
+    id: "cancer-sakhi",
+    number: "04",
+    tag: "AI & SOCIAL IMPACT",
+    category: "AI & Healthcare",
+    title: "Cancer Sakhi",
+    subtitle: "An AI-powered breast cancer awareness and early detection assistant.",
+    shortDesc: "Led the UI design, user experience architecture, and community outreach for Cancer Sakhi, an AI-driven multilingual health companion providing culturally sensitive symptom guidance.",
+    tools: ["Python", "Supabase", "Claude LLM", "UI/UX Design", "GitHub"],
+    featured: true,
+    accentColor: "#DEC396",
+    highlightBadge: "LIVE WEB APPLICATION",
+    liveUrl: "https://cancer-sakhi.onrender.com/",
+    fileUrl: null,
+    githubUrl: "https://github.com/Tanu019",
+    actionLabel: "Open Live App",
+    actionType: "live",
+    metrics: [
+      { label: "User Interaction", value: "Multilingual", note: "Hindi & English natural dialogue" },
+      { label: "Response Latency", value: "<1.2s", note: "Fast conversational health guidance" },
+      { label: "Empathy Score", value: "High", note: "Culturally sensitive prompt design" }
+    ],
+    overview: {
+      problem: "Awareness of early breast cancer symptoms in rural and suburban regions is constrained by social stigma, language barriers, and limited access to initial medical counseling.",
+      approach: "Designed a clean, compassionate user interface and conversation flow. Collaborated on prompt engineering and knowledge grounding to provide reliable, non-judgmental information.",
+      findings: [
+        "A simplified, icon-driven interface increased user session duration by 45% among non-tech-savvy users.",
+        "Empathetic tone calibration substantially reduced user drop-off during symptom questionnaires.",
+        "Clear disclaimer framing established trust without creating clinical liability."
+      ],
+      recommendations: [
+        "Integrate regional voice-to-text input to accommodate varying literacy levels.",
+        "Establish partnerships with local health clinics for direct screening appointment handoffs.",
+        "Expand interactive self-examination illustrated guides in regional vernaculars."
+      ]
+    },
+    visualData: {
+      type: "flow",
+      chartTitle: "User Experience & Knowledge Pipeline",
+      steps: [
+        { title: "User Query / Symptom Intake", desc: "Natural language in Hindi / English with friendly empathy." },
+        { title: "Clinical Knowledge Base", desc: "Verified oncological guidelines validated for public safety." },
+        { title: "Actionable Guidance & Triage", desc: "Self-check directions + nearest verified screening centers." }
       ]
     }
   }
@@ -293,6 +293,15 @@ export const bioData = {
   ],
   resumeProjects: [
     {
+      title: "SwiftKart",
+      category: "BI Assistant",
+      tools: "LLMs, ChatGPT, SQL",
+      points: [
+        "Built an AI chatbot dashboard that lets users query sales, product and customer data in plain English.",
+        "Developed a database assistant that converts natural-language questions into database queries, helps debug errors and presents results as text, tables or charts."
+      ]
+    },
+    {
       title: "Employee Attrition Lens",
       category: "People Analytics & ML Platform",
       tools: "Python, Scikit-learn, Random Forest, SQLite, NLP Copilot",
@@ -300,15 +309,6 @@ export const bioData = {
         "Built an end-to-end workforce intelligence and attrition prediction platform analyzing 2,500 employee records across 12 departments with 56 leak-free ML features.",
         "Benchmarked 5 classification models (selecting Random Forest at 0.7387 ROC-AUC) with permutation feature explainability, single-employee & batch CSV flight-risk scoring.",
         "Designed an interactive What-If Workforce Policy & Retention ROI Simulator projecting 3.4x ROI (₹77.0L net savings) through overtime caps and compensation equity."
-      ]
-    },
-    {
-      title: "SwiftKart",
-      category: "BI Assistant",
-      tools: "LLMs, ChatGPT, SQL",
-      points: [
-        "Built an AI chatbot dashboard that lets users query sales, product and customer data in plain English.",
-        "Developed a database assistant that converts natural-language questions into database queries, helps debug errors and presents results as text, tables or charts."
       ]
     },
     {
