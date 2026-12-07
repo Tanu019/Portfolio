@@ -57,8 +57,8 @@ export default function App() {
   // Theme state: defaults to light mode
   const [theme, setTheme] = useState(() => {
     if (typeof window !== 'undefined') {
-      const saved = localStorage.getItem('theme');
-      if (saved) return saved;
+      const saved = localStorage.getItem('portfolio_theme');
+      if (saved === 'dark' || saved === 'light') return saved;
       return 'light';
     }
     return 'light';
@@ -71,7 +71,7 @@ export default function App() {
     } else {
       root.classList.remove('dark');
     }
-    localStorage.setItem('theme', theme);
+    localStorage.setItem('portfolio_theme', theme);
   }, [theme]);
 
   const toggleTheme = () => {

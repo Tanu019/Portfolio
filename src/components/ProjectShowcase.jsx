@@ -4,7 +4,6 @@ import {
   ExternalLink,
   Download,
   FileSpreadsheet,
-  Sparkles,
   Terminal,
   Bot,
   CheckCircle2
@@ -18,17 +17,15 @@ function ProjectShowcase({ onSelectProjectFromParent, externalSelectedProject })
   const [filter, setFilter] = useState('ALL');
 
   const categories = [
-    { id: 'ALL', label: 'All Projects', count: 4 },
+    { id: 'ALL', label: 'All Projects', count: 3 },
     { id: 'AI', label: 'AI Systems', count: 2 },
     { id: 'FINANCE', label: 'DCF Valuation', count: 1 },
-    { id: 'EDTECH', label: 'EdTech & Analytics', count: 1 },
   ];
 
   const filteredProjects = projectsData.filter((p) => {
     if (filter === 'ALL') return true;
     if (filter === 'AI') return p.category.includes('AI') || p.category.includes('Healthcare');
     if (filter === 'FINANCE') return p.category.includes('Valuation') || p.category.includes('DCF');
-    if (filter === 'EDTECH') return p.category.includes('EdTech') || p.category.includes('Analytics') || p.category.includes('Simulation');
     return true;
   });
 
@@ -148,40 +145,7 @@ function ProjectShowcase({ onSelectProjectFromParent, externalSelectedProject })
                     {/* Preview Body - Project Specific High Fidelity Content */}
                     <div className="relative flex-1 p-3.5 sm:p-4 flex flex-col justify-between overflow-hidden z-10">
 
-                      {/* Project 1: Case Craft - Live Screenshot with Gradient Blend */}
-                      {project.id === 'case-craft' && project.image && (
-                        <>
-                          <div className="absolute inset-0 z-0 overflow-hidden">
-                            <img
-                              src={project.image}
-                              alt="Case Craft Live Platform Interface"
-                              className="w-full h-full object-cover object-top opacity-60 dark:opacity-45 group-hover:opacity-75 dark:group-hover:opacity-65 group-hover:scale-105 transition-all duration-500"
-                              loading="lazy"
-                            />
-                            <div className="absolute inset-0 bg-gradient-to-t from-slate-100 via-slate-100/70 to-transparent dark:from-[#0B0E17] dark:via-[#0B0E17]/80 dark:to-transparent pointer-events-none" />
-                          </div>
-
-                          <div className="relative z-10 flex justify-between items-start">
-                            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-[10px] font-mono font-bold bg-white/95 dark:bg-[#0E1422]/90 border border-slate-200 dark:border-[#222B3F] text-amber-700 dark:text-[#DEC396] backdrop-blur-xs">
-                              <Sparkles className="w-3 h-3 text-amber-500" />
-                              A MindSaar Product
-                            </span>
-                          </div>
-
-                          <div className="relative z-10 bg-white/95 dark:bg-[#0E1422]/95 rounded-xl p-2.5 border border-slate-200 dark:border-[#222B3F] backdrop-blur-md shadow-xs">
-                            <div className="flex justify-between items-center text-[10px] font-mono">
-                              <span className="font-bold text-slate-800 dark:text-white">Learn • Analyse • Decide</span>
-                              <span className="text-amber-600 dark:text-[#DEC396] font-bold">72+ MBA Cases</span>
-                            </div>
-                            <div className="mt-1.5 flex items-center gap-1.5 text-[9px] font-sans text-slate-500 dark:text-slate-400">
-                              <span className="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-[#1A2234] border border-slate-200 dark:border-slate-800 font-mono">12 Corporate Sectors</span>
-                              <span className="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-[#1A2234] border border-slate-200 dark:border-slate-800 font-mono">Real-Time Scoring</span>
-                            </div>
-                          </div>
-                        </>
-                      )}
-
-                      {/* Project 2: Cancer Sakhi - Conversational Health AI Mockup */}
+                      {/* Project 1: Cancer Sakhi - Conversational Health AI Mockup */}
                       {project.id === 'cancer-sakhi' && (
                         <div className="relative z-10 h-full flex flex-col justify-between py-1">
                           {/* Live Bot Header Indicator */}

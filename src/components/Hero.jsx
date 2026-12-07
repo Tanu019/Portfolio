@@ -12,7 +12,7 @@ import { motion } from 'framer-motion';
 function Hero({ onExploreWork, onConnect, onOpenResume }) {
 
   const stats = [
-    { number: '4+', label: 'Projects Completed' },
+    { number: '3+', label: 'Projects Completed' },
     { number: '14+', label: 'Insights Generated' },
     { number: '15+', label: 'Tools & Technologies' },
     { number: '6+', label: 'Certifications' },

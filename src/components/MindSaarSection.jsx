@@ -1,10 +1,9 @@
 import React from 'react';
-import { ExternalLink, ArrowUpRight, Sparkles, Layers, Cpu, Compass, CheckCircle2 } from 'lucide-react';
+import { ExternalLink, Sparkles, Layers, Cpu, Compass } from 'lucide-react';
 import { motion } from 'framer-motion';
 
 export default function MindSaarSection() {
   const mindsaarUrl = 'https://mindsaar.onrender.com';
-  const caseCraftUrl = 'https://casecraft-mba.onrender.com/';
 
   const startupPillars = [
     {
@@ -15,7 +14,7 @@ export default function MindSaarSection() {
     {
       icon: Layers,
       title: 'Structured Learning',
-      desc: 'Developing simulation platforms like Case Craft that make complex decision analysis intuitive.'
+      desc: 'Developing analytical platforms that make complex decision analysis intuitive.'
     },
     {
       icon: Cpu,
@@ -73,7 +72,7 @@ export default function MindSaarSection() {
               </div>
 
               <p className="font-sans text-xs sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed font-normal">
-                MindSaar is my startup, where I develop digital products shaped by business needs, structured thinking, and technology. Through products such as Case Craft, I aim to make business learning and problem-solving more accessible and practical.
+                MindSaar is my startup, where I develop digital products shaped by business needs, structured thinking, and technology to make business learning and problem-solving more accessible and practical.
               </p>
 
               {/* Action Buttons Row: Immediate tap-friendly targets on mobile */}
@@ -87,17 +86,6 @@ export default function MindSaarSection() {
                 >
                   <span>Explore MindSaar</span>
                   <ExternalLink className="w-4 h-4" />
-                </a>
-
-                <a
-                  href={caseCraftUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2 px-5 py-3 bg-white dark:bg-[#182332] hover:bg-slate-50 dark:hover:bg-[#202E42] text-slate-800 dark:text-white font-sans font-bold text-xs uppercase tracking-wider rounded-full transition-all border border-slate-200 dark:border-[#1E2536] hover:scale-[1.02] active:scale-[0.98]"
-                  title="Explore Case Craft MBA Platform"
-                >
-                  <span>Explore Case Craft</span>
-                  <ArrowUpRight className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
                 </a>
               </div>
 
@@ -183,11 +171,9 @@ export default function MindSaarSection() {
                 {/* Featured Products Mini-List */}
                 <div className="mt-3.5 pt-3 border-t border-slate-200 dark:border-[#1E2536] flex items-center justify-between text-xs">
                   <span className="font-sans text-[11px] font-semibold text-slate-500 dark:text-slate-400">
-                    Flagship Products:
+                    Flagship Product:
                   </span>
                   <div className="flex items-center gap-2 font-mono text-[11px]">
-                    <span className="text-amber-700 dark:text-amber-400 font-bold">Case Craft</span>
-                    <span className="text-slate-300 dark:text-slate-600">•</span>
                     <span className="text-emerald-600 dark:text-emerald-400 font-bold">Cancer Sakhi</span>
                   </div>
                 </div>

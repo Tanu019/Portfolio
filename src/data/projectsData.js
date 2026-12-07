@@ -1,58 +1,7 @@
 export const projectsData = [
   {
-    id: "case-craft",
-    number: "01",
-    tag: "EDTECH & SIMULATION",
-    badgeLabel: "A MindSaar Product",
-    category: "EdTech & Business Simulation",
-    title: "Case Craft",
-    subtitle: "Learn. Analyse. Decide.",
-    tagline: "Learn. Analyse. Decide.",
-    shortDesc: "Case Craft is a business case study platform focused on structured thinking, business analysis, and practical problem-solving. It helps learners explore business challenges, develop analytical thinking, and approach decisions with greater clarity.",
-    featureTags: ["Business Simulation", "Structured Thinking", "Case Studies", "Quantitative Analysis", "Decision Science"],
-    tools: ["Interactive Case Engine", "Scenario Branching", "Supabase", "React", "Real-Time Scoring"],
-    featured: true,
-    accentColor: "#DEC396",
-    highlightBadge: "A MINDSAAR PRODUCT",
-    liveUrl: "https://casecraft-mba.onrender.com/",
-    fileUrl: null,
-    githubUrl: "https://github.com/Tanu019",
-    actionLabel: "Explore Case Craft",
-    actionType: "live",
-    image: "/images/casecraft/casecraft-preview.png",
-    brandMark: "/images/casecraft/brand-mark.png",
-    metrics: [
-      { label: "Case Library", value: "72+ Cases", note: "Spanning 12 corporate specializations" },
-      { label: "Pedagogy", value: "Multi-Stage", note: "Simulated scenario branching & real feedback" },
-      { label: "Core Pillars", value: "3 Modes", note: "Learn. Analyse. Decide." }
-    ],
-    overview: {
-      problem: "Learners and early-career business professionals frequently struggle to connect theoretical management frameworks with realistic, high-stakes corporate trade-offs and quantitative problem-solving.",
-      approach: "Engineered an interactive MBA case simulation platform where learners analyze realistic scenarios, evaluate financial and operational constraints, and make data-backed executive decisions.",
-      findings: [
-        "Multi-stage scenario branching increased critical thinking engagement and user session duration by over 60%.",
-        "Structured decision checkpoints with instant feedback helped users identify blind spots in cash flow and strategic trade-offs.",
-        "Scenario analytics provide actionable competency scoring across finance, operations, and leadership vectors."
-      ],
-      recommendations: [
-        "Introduce collaborative cohort study rooms for synchronized multi-student case competitions.",
-        "Expand automated evaluation rubrics for unstructured qualitative rationale answers.",
-        "Deepen industry benchmark integrations with live market datasets for realistic macroeconomic shifts."
-      ]
-    },
-    visualData: {
-      type: "flow",
-      chartTitle: "Case Craft Simulation & Decision Workflow",
-      steps: [
-        { title: "01 // Learn & Contextualize", desc: "Absorb deep case exhibits, market dynamics, operational constraints, and baseline financial sheets." },
-        { title: "02 // Analyse & Stress Test", desc: "Evaluate quantitative trade-offs, scenario models, and critical business variables under uncertainty." },
-        { title: "03 // Decide & Benchmark", desc: "Execute strategic choices and receive instant rubric-backed analytics on outcomes and competencies." }
-      ]
-    }
-  },
-  {
     id: "cancer-sakhi",
-    number: "02",
+    number: "01",
     tag: "AI & SOCIAL IMPACT",
     category: "AI & Healthcare",
     title: "Cancer Sakhi",
@@ -98,7 +47,7 @@ export const projectsData = [
   },
   {
     id: "dcf-model-unlisted",
-    number: "03",
+    number: "02",
     tag: "FINANCIAL MODELING",
     category: "Valuation & DCF",
     title: "DCF Model of Unlisted Company",
@@ -145,7 +94,7 @@ export const projectsData = [
   },
   {
     id: "swiftkart-ai-assistant",
-    number: "04",
+    number: "03",
     tag: "AI & BUSINESS INTELLIGENCE",
     category: "AI Chatbot & SQL Assistant",
     title: "Swiftkart AI Assistant",
@@ -294,16 +243,6 @@ export const bioData = {
     { name: "Power BI Workshop", issuer: "Sandip University" }
   ],
   resumeProjects: [
-    {
-      title: "CaseCraft MBA",
-      category: "Business Simulation Platform",
-      tools: "Python, Supabase, Claude, LLMs, GitHub",
-      points: [
-        "Contributed to developing and testing a web-based MBA business simulation platform featuring multi-stage business cases, real-time analytics and automated grading.",
-        "Applied business case analysis, data interpretation and web application testing to improve the platform's accuracy and usability.",
-        "Used AI-assisted development practices and collaborated with the team on project delivery."
-      ]
-    },
     {
       title: "SwiftKart",
       category: "BI Assistant",
