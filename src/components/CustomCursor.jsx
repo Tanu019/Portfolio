@@ -37,11 +37,13 @@ export default function CustomCursor() {
     const handleMouseMove = (e) => {
       mouseX.set(e.clientX);
       mouseY.set(e.clientY);
-      if (!isVisible) setIsVisible(true);
+      setIsVisible(true);
 
       // Check if hovering over clickable or interactive element
       const target = e.target;
-      const interactiveEl = target.closest('a, button, [role="button"], input, textarea, select, .cursor-pointer');
+      const interactiveEl = target instanceof Element
+        ? target.closest('a, button, [role="button"], input, textarea, select, .cursor-pointer')
+        : null;
       
       if (interactiveEl) {
         setIsHovered(true);
@@ -76,7 +78,7 @@ export default function CustomCursor() {
         mediaQuery.removeListener(handleMediaChange);
       }
     };
-  }, [isVisible, mouseX, mouseY]);
+  }, [mouseX, mouseY]);
 
   // Don't render cursor on touch/mobile devices
   if (isTouchDevice) return null;

@@ -226,7 +226,7 @@ export default function CommandPalette({
                 No matching actions found
               </p>
               <p className="font-sans text-xs text-slate-500 dark:text-slate-400 mt-1">
-                Try searching for "Cancer Sakhi", "DCF Model", "Swiftkart", "Career Intelligence", or "Resume"
+                Try searching for "Swiftkart", "Employee Attrition Lens", "DCF Model", "Cancer Sakhi", or "Resume"
               </p>
             </div>
           ) : (
@@ -238,7 +238,7 @@ export default function CommandPalette({
                   key={item.id}
                   onClick={() => item.action()}
                   onMouseEnter={() => setSelectedIndex(idx)}
-                  className={`flex items-center justify-between px-4 py-3 rounded-xl cursor-pointer transition-all duration-150 ${
+                  className={`group flex items-center justify-between px-4 py-3 rounded-xl cursor-pointer transition-all duration-150 ${
                     isSelected
                       ? 'bg-emerald-600 text-white shadow-md shadow-emerald-600/30 font-bold'
                       : 'hover:bg-slate-100 dark:hover:bg-[#182332] text-slate-700 dark:text-slate-200'

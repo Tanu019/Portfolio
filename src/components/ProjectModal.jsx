@@ -21,7 +21,10 @@ export default function ProjectModal({ project, onClose }) {
   if (!project) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-6 lg:p-10 overflow-y-auto bg-slate-950/70 dark:bg-slate-950/85 backdrop-blur-md animate-fadeIn">
+    <div
+      onClick={onClose}
+      className="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-6 lg:p-10 overflow-y-auto bg-slate-950/70 dark:bg-slate-950/85 backdrop-blur-md animate-fadeIn"
+    >
       {/* Modal Container */}
       <motion.div
         initial={{ opacity: 0, scale: 0.95, y: 20 }}
@@ -35,7 +38,7 @@ export default function ProjectModal({ project, onClose }) {
         <div className="bg-slate-100 dark:bg-[#0A0F16] px-4 sm:px-6 py-3 sm:py-4 flex items-center justify-between border-b border-slate-200 dark:border-slate-800">
           <div className="flex items-center gap-2 sm:gap-3">
             <span className="font-mono text-[11px] sm:text-xs uppercase bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/60 px-2.5 sm:px-3 py-1 rounded-md font-bold">
-              Case 0{project.number}
+              Case {project.number}
             </span>
             <span className="font-grotesk font-semibold text-xs sm:text-sm tracking-wide text-slate-700 dark:text-slate-200 hidden sm:inline truncate max-w-[200px]">
               {project.category}
