@@ -138,6 +138,55 @@ export const projectsData = [
         { label: "Week 4", value: 24, margin: 88 }
       ]
     }
+  },
+  {
+    id: "employee-attrition-lens",
+    number: "04",
+    tag: "PEOPLE ANALYTICS & ML",
+    category: "People Analytics & ML",
+    title: "Employee Attrition Lens",
+    subtitle: "Workforce Intelligence, Flight Risk Prediction & Retention ROI Simulator.",
+    shortDesc: "Built an end-to-end workforce intelligence and ML attrition prediction platform analyzing 2,500 employee records across 12 departments. Combines a Random Forest flight-risk engine, SHAP/permutation explainability, an interactive What-If policy simulator, and an AI Copilot to quantify turnover financial drag and retention ROI.",
+    featureTags: ["People Analytics", "Random Forest ML", "What-If Simulator", "Retention ROI", "AI Copilot"],
+    tools: ["Python", "Scikit-learn", "Random Forest", "SQLite", "NLP Copilot", "DPDP Governance"],
+    featured: true,
+    accentColor: "#DEC396",
+    highlightBadge: "LIVE WEB APPLICATION",
+    liveUrl: "https://employee-attrtion-rate-analysis.vercel.app/app",
+    fileUrl: null,
+    fileName: null,
+    fileType: null,
+    githubUrl: "https://github.com/Tanu019",
+    actionLabel: "Open Live App",
+    actionType: "live",
+    metrics: [
+      { label: "Retention Rate", value: "82.0%", note: "Across 2,500 employee records (450 exits)" },
+      { label: "Model ROC-AUC", value: "0.7387", note: "Random Forest on 56 leak-free ML features" },
+      { label: "Retention ROI", value: "3.4x ROI", note: "₹77.0L net savings at 35% salvage rate" }
+    ],
+    overview: {
+      problem: "High-velocity operations teams face 18% historical attrition (peaking at 24.8% in Delivery Ops), creating ₹2.20 Cr/year in turnover drag without early flight-risk visibility or quantified retention ROI.",
+      approach: "Engineered a 5-workspace analytics & ML platform on 2,500 employee records (70 columns with 14 leakage fields quarantined). Benchmarked 5 classifiers on an 80/20 stratified split, selecting Random Forest (0.7387 ROC-AUC) alongside permutation explainability, single/batch CSV scoring, and interactive What-If policy sliders.",
+      findings: [
+        "Overtime (>25 hrs/mo) drives a 2.8x flight-risk multiplier (+14.2% exit probability), with overtime staff showing 21.68% attrition vs 15.91% for non-overtime.",
+        "Active workforce segmentation flags 285 High-Risk (>65%), 640 Moderate-Risk (35–65%), and 1,125 Low-Risk (<35%) employees for targeted intervention.",
+        "Simulating a 12 hr/wk overtime cap, +8% compensation equity adjustment, and Level 2 manager development projects reducing attrition from 18.0% to 13.8% (105 exits prevented)."
+      ],
+      recommendations: [
+        "Enforce overtime caps and workload balancing in high-burnout cohorts like Delivery Operations, QA, and Technology.",
+        "Target compensation equity adjustments to below-market (<0.85 ratio) performers within the critical 1.5–3.0 year tenure window.",
+        "Deploy the Batch CSV Flight-Risk Scorer in monthly HR reviews with DPDP Act 2023 fairness-masked demographics."
+      ]
+    },
+    visualData: {
+      type: "flow",
+      chartTitle: "Attrition Prediction & Retention ROI Pipeline",
+      steps: [
+        { title: "01 // Leak-Free Feature Audit", desc: "2,500 records across 56 active ML features with 14 post-exit leakage columns quarantined & DPDP fairness masking." },
+        { title: "02 // Random Forest & Explainability", desc: "5-model benchmark (0.7387 ROC-AUC) with permutation feature importance, confusion matrix, and batch CSV scoring." },
+        { title: "03 // Policy & Retention ROI Simulator", desc: "Interactive overtime, compensation, and manager-support sliders projecting 105 leavers prevented & 3.4x ROI." }
+      ]
+    }
   }
 ];
 
@@ -243,6 +292,16 @@ export const bioData = {
     { name: "Power BI Workshop", issuer: "Sandip University" }
   ],
   resumeProjects: [
+    {
+      title: "Employee Attrition Lens",
+      category: "People Analytics & ML Platform",
+      tools: "Python, Scikit-learn, Random Forest, SQLite, NLP Copilot",
+      points: [
+        "Built an end-to-end workforce intelligence and attrition prediction platform analyzing 2,500 employee records across 12 departments with 56 leak-free ML features.",
+        "Benchmarked 5 classification models (selecting Random Forest at 0.7387 ROC-AUC) with permutation feature explainability, single-employee & batch CSV flight-risk scoring.",
+        "Designed an interactive What-If Workforce Policy & Retention ROI Simulator projecting 3.4x ROI (₹77.0L net savings) through overtime caps and compensation equity."
+      ]
+    },
     {
       title: "SwiftKart",
       category: "BI Assistant",

@@ -6,7 +6,8 @@ import {
   FileSpreadsheet,
   Terminal,
   Bot,
-  CheckCircle2
+  CheckCircle2,
+  Activity
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { projectsData } from '../data/projectsData';
@@ -17,14 +18,16 @@ function ProjectShowcase({ onSelectProjectFromParent, externalSelectedProject })
   const [filter, setFilter] = useState('ALL');
 
   const categories = [
-    { id: 'ALL', label: 'All Projects', count: 3 },
-    { id: 'AI', label: 'AI Systems', count: 2 },
+    { id: 'ALL', label: 'All Projects', count: 4 },
+    { id: 'AI', label: 'AI & ML Systems', count: 3 },
+    { id: 'ANALYTICS', label: 'People Analytics', count: 1 },
     { id: 'FINANCE', label: 'DCF Valuation', count: 1 },
   ];
 
   const filteredProjects = projectsData.filter((p) => {
     if (filter === 'ALL') return true;
-    if (filter === 'AI') return p.category.includes('AI') || p.category.includes('Healthcare');
+    if (filter === 'AI') return p.category.includes('AI') || p.category.includes('Healthcare') || p.category.includes('ML');
+    if (filter === 'ANALYTICS') return p.category.includes('Analytics') || p.category.includes('People');
     if (filter === 'FINANCE') return p.category.includes('Valuation') || p.category.includes('DCF');
     return true;
   });
@@ -271,6 +274,60 @@ function ProjectShowcase({ onSelectProjectFromParent, externalSelectedProject })
                           <div className="flex items-center justify-between text-[9px] font-mono text-slate-500 dark:text-slate-400 bg-white/70 dark:bg-[#070A11]/60 px-2.5 py-1 rounded-lg border border-slate-200/60 dark:border-[#1E2536]">
                             <span>FastAPI + DuckDB + Groq</span>
                             <span className="text-blue-600 dark:text-blue-400 font-bold">Auto-Correcting SQL</span>
+                          </div>
+                        </div>
+                      )}
+
+                      {/* Project 4: Employee Attrition Lens - Workforce Flight Risk & ROI */}
+                      {project.id === 'employee-attrition-lens' && (
+                        <div className="relative z-10 h-full flex flex-col justify-between py-1">
+                          <div className="flex items-center justify-between">
+                            <div className="flex items-center gap-2">
+                              <div className="w-6 h-6 rounded-lg bg-amber-500/20 text-amber-600 dark:text-[#DEC396] flex items-center justify-center">
+                                <Activity className="w-3.5 h-3.5" />
+                              </div>
+                              <span className="text-[11px] font-grotesk font-bold text-slate-800 dark:text-slate-200">
+                                Attrition Risk & ROI Engine
+                              </span>
+                            </div>
+                            <span className="text-[9px] font-mono font-bold text-emerald-700 dark:text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded-full border border-emerald-500/20">
+                              2,500 Records
+                            </span>
+                          </div>
+
+                          {/* Mini Flight Risk & KPI Grid */}
+                          <div className="my-auto bg-white/95 dark:bg-[#0C101C]/95 rounded-xl p-2.5 border border-slate-200 dark:border-[#1E2536] shadow-xs space-y-2">
+                            <div className="grid grid-cols-3 gap-1 text-center font-mono text-[10px]">
+                              <div className="p-1 rounded bg-slate-50 dark:bg-[#141B2D]">
+                                <div className="text-[8px] text-slate-400">Retention</div>
+                                <div className="font-bold text-emerald-600 dark:text-emerald-400">82.0%</div>
+                              </div>
+                              <div className="p-1 rounded bg-rose-500/10 border border-rose-500/20">
+                                <div className="text-[8px] text-rose-600 dark:text-rose-400 font-bold">High Risk</div>
+                                <div className="font-bold text-rose-600 dark:text-rose-400">285</div>
+                              </div>
+                              <div className="p-1 rounded bg-amber-500/15 dark:bg-[#DEC396]/15 border border-amber-500/30 dark:border-[#DEC396]/30">
+                                <div className="text-[8px] text-amber-700 dark:text-[#DEC396] font-bold">ROC-AUC</div>
+                                <div className="font-bold text-amber-700 dark:text-[#DEC396]">0.739</div>
+                              </div>
+                            </div>
+
+                            <div className="space-y-1">
+                              <div className="flex justify-between text-[8px] font-mono text-slate-500">
+                                <span>Active Risk Tiers (2,050 Staff)</span>
+                                <span className="text-amber-600 dark:text-[#DEC396] font-bold">2.8x OT Risk</span>
+                              </div>
+                              <div className="w-full h-2 bg-slate-100 dark:bg-[#161C2C] rounded-full overflow-hidden flex">
+                                <div className="bg-rose-500 h-full" style={{ width: '14%' }} />
+                                <div className="bg-amber-500 h-full" style={{ width: '31%' }} />
+                                <div className="bg-emerald-500 h-full" style={{ width: '55%' }} />
+                              </div>
+                            </div>
+                          </div>
+
+                          <div className="flex items-center justify-between text-[9px] font-mono text-slate-500 dark:text-slate-400 bg-white/70 dark:bg-[#070A11]/60 px-2.5 py-1 rounded-lg border border-slate-200/60 dark:border-[#1E2536]">
+                            <span>Scikit-learn • Random Forest</span>
+                            <span className="text-emerald-600 dark:text-emerald-400 font-bold">3.4x Retention ROI</span>
                           </div>
                         </div>
                       )}
