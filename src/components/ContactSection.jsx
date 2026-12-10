@@ -128,20 +128,20 @@ export default function ContactSection({ onOpenResume }) {
               </p>
 
               {/* Clickable Direct Email Box */}
-              <div className="p-4 bg-slate-50 dark:bg-[#08090C] hover:border-emerald-500/50 rounded-2xl border border-slate-200 dark:border-[#1E2536] flex items-center justify-between gap-3 mb-4 transition-colors">
+              <div className="p-4 bg-slate-50 dark:bg-[#08090C] hover:border-emerald-500/50 rounded-2xl border border-slate-200 dark:border-[#1E2536] flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4 transition-colors">
                 <a 
                   href={`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(bioData.email)}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-3 overflow-hidden group flex-1"
+                  className="flex items-center gap-3 min-w-0 group flex-1"
                   title="Click to compose email in Gmail"
                 >
                   <div className="p-2.5 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-600 dark:text-emerald-400 rounded-xl shrink-0 border border-emerald-200 dark:border-emerald-900/40 group-hover:bg-emerald-600 group-hover:text-white transition-colors">
                     <Mail className="w-5 h-5" />
                   </div>
-                  <div className="truncate">
-                    <span className="font-sans text-[11px] text-slate-500 dark:text-slate-400 block group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors">Direct Email (Click to Open in Gmail)</span>
-                    <span className="font-mono text-xs sm:text-sm font-bold text-slate-900 dark:text-white truncate block group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors">
+                  <div className="min-w-0">
+                    <span className="font-sans text-[11px] text-slate-500 dark:text-slate-400 block group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors">Direct Email (Gmail)</span>
+                    <span className="font-mono text-xs sm:text-sm font-bold text-slate-900 dark:text-white break-all block group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors">
                       {bioData.email}
                     </span>
                   </div>
@@ -149,7 +149,7 @@ export default function ContactSection({ onOpenResume }) {
 
                 <button
                   onClick={handleCopyEmail}
-                  className="flex items-center gap-1.5 px-3.5 py-2 bg-emerald-600 hover:bg-emerald-700 text-white font-sans text-xs font-bold rounded-full transition-all shrink-0 shadow-xs shadow-emerald-600/20"
+                  className="flex items-center justify-center gap-1.5 px-3.5 py-2 bg-emerald-600 hover:bg-emerald-700 text-white font-sans text-xs font-bold rounded-full transition-all shrink-0 shadow-xs shadow-emerald-600/20 self-start sm:self-center"
                   title="Copy email to clipboard"
                   aria-label="Copy email address"
                 >

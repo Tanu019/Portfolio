@@ -22,7 +22,7 @@ export default function MobileActionBar({ onOpenResume }) {
   };
 
   return (
-    <div className="md:hidden fixed bottom-4 inset-x-0 z-40 flex items-center justify-center pointer-events-none px-4">
+    <div className="md:hidden fixed bottom-4 inset-x-0 z-30 flex items-center justify-center pointer-events-none px-4">
       <div className="pointer-events-auto flex items-center gap-2 bg-white/92 dark:bg-[#0B0F19]/92 backdrop-blur-md border border-slate-200 dark:border-[#1E2536] p-1.5 rounded-full shadow-2xl shadow-slate-950/15 dark:shadow-black/50">
         
         {/* Quick Resume Button */}

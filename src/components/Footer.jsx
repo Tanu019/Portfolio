@@ -35,7 +35,7 @@ export default function Footer({ onOpenResume }) {
   ];
 
   return (
-    <footer className="bg-slate-200/70 dark:bg-[#07080B] text-slate-900 dark:text-white border-t border-slate-300/70 dark:border-[#1E2536] py-10 sm:py-12 select-none transition-colors duration-200">
+    <footer className="bg-slate-200/70 dark:bg-[#07080B] text-slate-900 dark:text-white border-t border-slate-300/70 dark:border-[#1E2536] pt-10 pb-24 sm:pt-12 md:pb-12 select-none transition-colors duration-200">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Main Footer Grid */}

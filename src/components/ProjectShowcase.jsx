@@ -66,9 +66,9 @@ function ProjectShowcase({ onSelectProjectFromParent, externalSelectedProject })
               </p>
             </div>
 
-            {/* Filter Pills - Strictly One Row with smooth active glider and horizontal scroll fallback */}
+            {/* Filter Pills - Wrap cleanly on mobile, pill row on desktop */}
             <div className="shrink-0 w-full md:w-auto">
-              <div className="flex items-center gap-1.5 sm:gap-2 p-1.5 bg-slate-100/90 dark:bg-[#111522] rounded-full border border-slate-200 dark:border-[#1E2536] overflow-x-auto no-scrollbar flex-nowrap whitespace-nowrap shadow-xs">
+              <div className="flex flex-wrap sm:flex-nowrap items-center justify-center gap-1.5 sm:gap-2 p-1.5 bg-slate-100/90 dark:bg-[#111522] rounded-2xl sm:rounded-full border border-slate-200 dark:border-[#1E2536] shadow-xs">
                 {categories.map((cat) => {
                   const isActive = filter === cat.id;
                   return (
@@ -106,16 +106,15 @@ function ProjectShowcase({ onSelectProjectFromParent, externalSelectedProject })
         </div>
 
         {/* Projects Grid: Balanced 2x2 layout with 2 cards per row on desktop/tablet */}
-        <motion.div layout className="grid grid-cols-1 md:grid-cols-2 gap-7 lg:gap-8 max-w-6xl mx-auto">
-          <AnimatePresence mode="popLayout">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-7 lg:gap-8 max-w-6xl mx-auto">
+          <AnimatePresence mode="wait">
             {filteredProjects.map((project, idx) => (
               <motion.div
                 key={project.id}
-                layout
-                initial={{ opacity: 0, y: 24, scale: 0.98 }}
+                initial={{ opacity: 0, y: 16, scale: 0.98 }}
                 animate={{ opacity: 1, y: 0, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.95 }}
-                transition={{ duration: 0.4, delay: idx * 0.06 }}
+                exit={{ opacity: 0, scale: 0.97 }}
+                transition={{ duration: 0.22, delay: idx * 0.04 }}
                 onClick={() => setSelectedProject(project)}
                 className="group bg-white hover:bg-slate-50/80 dark:bg-[#101420] dark:hover:bg-[#131929] rounded-2xl sm:rounded-3xl border border-slate-200 dark:border-[#1E2536] hover:border-amber-500/50 dark:hover:border-[#DEC396]/40 p-5 sm:p-6 shadow-sm hover:shadow-2xl hover:shadow-amber-500/5 dark:hover:shadow-[#DEC396]/5 transition-all duration-300 flex flex-col justify-between cursor-pointer relative overflow-hidden"
               >
@@ -125,18 +124,18 @@ function ProjectShowcase({ onSelectProjectFromParent, externalSelectedProject })
                   <div className="w-full h-56 sm:h-60 rounded-xl sm:rounded-2xl bg-gradient-to-br from-slate-100 via-slate-50 to-slate-200 dark:from-[#0B0E17] dark:via-[#0E1320] dark:to-[#141A2B] border border-slate-200/90 dark:border-[#1E2536] flex flex-col justify-between relative overflow-hidden mb-5 group-hover:border-amber-500/40 dark:group-hover:border-[#DEC396]/30 transition-all duration-300">
 
                     {/* Window Title Bar Mockup */}
-                    <div className="flex items-center justify-between px-3.5 py-2.5 bg-slate-200/60 dark:bg-[#070A11]/70 border-b border-slate-200 dark:border-[#1E2536] backdrop-blur-xs z-20">
-                      <div className="flex items-center gap-1.5">
-                        <span className="w-2.5 h-2.5 rounded-full bg-red-400/80 dark:bg-red-500/70" />
-                        <span className="w-2.5 h-2.5 rounded-full bg-amber-400/80 dark:bg-amber-500/70" />
-                        <span className="w-2.5 h-2.5 rounded-full bg-emerald-400/80 dark:bg-emerald-500/70" />
-                        <span className="ml-2 font-mono text-[10px] text-slate-500 dark:text-slate-400 font-semibold truncate max-w-[170px] sm:max-w-[220px]">
+                    <div className="flex items-center justify-between gap-2 px-3 sm:px-3.5 py-2 sm:py-2.5 bg-slate-200/60 dark:bg-[#070A11]/70 border-b border-slate-200 dark:border-[#1E2536] backdrop-blur-xs z-20">
+                      <div className="flex items-center gap-1.5 min-w-0">
+                        <span className="w-2.5 h-2.5 rounded-full bg-red-400/80 dark:bg-red-500/70 shrink-0" />
+                        <span className="w-2.5 h-2.5 rounded-full bg-amber-400/80 dark:bg-amber-500/70 shrink-0" />
+                        <span className="w-2.5 h-2.5 rounded-full bg-emerald-400/80 dark:bg-emerald-500/70 shrink-0" />
+                        <span className="ml-1.5 sm:ml-2 font-mono text-[10px] text-slate-500 dark:text-slate-400 font-semibold truncate">
                           {project.title.toLowerCase().replace(/\s+/g, '-')}.app
                         </span>
                       </div>
 
-                      <div className="flex items-center gap-2">
-                        <span className="font-mono text-[9px] sm:text-[10px] font-bold text-amber-700 bg-amber-500/10 dark:text-[#DEC396] dark:bg-[#DEC396]/10 px-2 py-0.5 rounded-full border border-amber-500/20 dark:border-[#DEC396]/20">
+                      <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+                        <span className="font-mono text-[9px] sm:text-[10px] font-bold text-amber-700 bg-amber-500/10 dark:text-[#DEC396] dark:bg-[#DEC396]/10 px-2 py-0.5 rounded-full border border-amber-500/20 dark:border-[#DEC396]/20 whitespace-nowrap">
                           {project.highlightBadge}
                         </span>
                         <div className="w-6 h-6 rounded-full bg-white dark:bg-[#161C2C] border border-slate-200 dark:border-[#222B3F] flex items-center justify-center text-slate-700 dark:text-slate-300 group-hover:bg-amber-500 group-hover:text-white dark:group-hover:bg-[#B58448] dark:group-hover:text-white transition-all shadow-xs">
@@ -238,23 +237,23 @@ function ProjectShowcase({ onSelectProjectFromParent, externalSelectedProject })
 
                       {/* Project 4: Swiftkart AI Assistant - Natural Language to SQL Pipeline */}
                       {project.id === 'swiftkart-ai-assistant' && (
-                        <div className="relative z-10 h-full flex flex-col justify-between py-1">
-                          <div className="flex items-center justify-between">
-                            <div className="flex items-center gap-2">
-                              <div className="w-6 h-6 rounded-lg bg-blue-500/20 text-blue-500 flex items-center justify-center">
+                        <div className="relative z-10 h-full flex flex-col justify-between py-0.5">
+                          <div className="flex items-center justify-between gap-2">
+                            <div className="flex items-center gap-1.5 sm:gap-2 min-w-0">
+                              <div className="w-6 h-6 rounded-lg bg-blue-500/20 text-blue-500 flex items-center justify-center shrink-0">
                                 <Terminal className="w-3.5 h-3.5" />
                               </div>
-                              <span className="text-[11px] font-grotesk font-bold text-slate-800 dark:text-slate-200">
+                              <span className="text-[11px] font-grotesk font-bold text-slate-800 dark:text-slate-200 truncate">
                                 NL to SQL Query Engine
                               </span>
                             </div>
-                            <span className="text-[9px] font-mono font-bold text-blue-700 dark:text-blue-400 bg-blue-500/10 px-2 py-0.5 rounded-full border border-blue-500/20">
+                            <span className="text-[9px] font-mono font-bold text-blue-700 dark:text-blue-400 bg-blue-500/10 px-2 py-0.5 rounded-full border border-blue-500/20 whitespace-nowrap shrink-0">
                               96.5% Accuracy
                             </span>
                           </div>
 
                           {/* Code Snippet & Mini Chart Bars */}
-                          <div className="my-auto bg-white/95 dark:bg-[#0C101C]/95 rounded-xl p-2.5 border border-slate-200 dark:border-[#1E2536] shadow-xs space-y-2">
+                          <div className="my-auto bg-white/95 dark:bg-[#0C101C]/95 rounded-xl p-2 sm:p-2.5 border border-slate-200 dark:border-[#1E2536] shadow-xs space-y-1.5 sm:space-y-2">
                             <div className="font-mono text-[9px] text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-[#141A28] px-2 py-1 rounded border border-slate-200/60 dark:border-slate-800 truncate">
                               <span className="text-amber-600 dark:text-[#DEC396]">SELECT</span> category, SUM(rev) <span className="text-amber-600 dark:text-[#DEC396]">FROM</span> orders...
                             </div>
@@ -427,7 +426,7 @@ function ProjectShowcase({ onSelectProjectFromParent, externalSelectedProject })
               </motion.div>
             ))}
           </AnimatePresence>
-        </motion.div>
+        </div>
 
       </div>
 

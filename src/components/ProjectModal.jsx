@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import {
   X,
   ExternalLink,
@@ -17,6 +17,15 @@ import { motion } from 'framer-motion';
 
 export default function ProjectModal({ project, onClose }) {
   const [activeTab, setActiveTab] = useState('overview');
+
+  useEffect(() => {
+    if (!project) return;
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [project, onClose]);
 
   if (!project) return null;
 
@@ -94,46 +103,46 @@ export default function ProjectModal({ project, onClose }) {
         </div>
 
         {/* Navigation Modal Sub-Tabs */}
-        <div className="bg-slate-50 dark:bg-[#0E1520] px-4 sm:px-6 py-2 border-b border-slate-200 dark:border-slate-800 flex items-center gap-1.5 sm:gap-2 overflow-x-auto text-xs font-sans font-semibold scrollbar-none whitespace-nowrap">
+        <div className="bg-slate-50 dark:bg-[#0E1520] px-2.5 sm:px-6 py-2 border-b border-slate-200 dark:border-slate-800 grid grid-cols-4 sm:flex items-center gap-1 sm:gap-2 text-[11px] sm:text-xs font-sans font-semibold whitespace-nowrap">
           <button
             onClick={() => setActiveTab('overview')}
-            className={`px-3 py-1.5 rounded-lg transition-all flex items-center gap-1.5 shrink-0 ${activeTab === 'overview'
+            className={`px-1.5 sm:px-3 py-1.5 rounded-lg transition-all flex items-center justify-center gap-1 sm:gap-1.5 shrink-0 ${activeTab === 'overview'
                 ? 'bg-white dark:bg-[#182332] text-slate-950 dark:text-white shadow-xs font-bold'
                 : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-200/60 dark:hover:bg-[#182332]'
               }`}
           >
-            <Compass className="w-3.5 h-3.5" />
+            <Compass className="w-3.5 h-3.5 shrink-0" />
             <span>Overview</span>
           </button>
           <button
             onClick={() => setActiveTab('visual')}
-            className={`px-3 py-1.5 rounded-lg transition-all flex items-center gap-1.5 shrink-0 ${activeTab === 'visual'
+            className={`px-1.5 sm:px-3 py-1.5 rounded-lg transition-all flex items-center justify-center gap-1 sm:gap-1.5 shrink-0 ${activeTab === 'visual'
                 ? 'bg-white dark:bg-[#182332] text-slate-950 dark:text-white shadow-xs font-bold'
                 : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-200/60 dark:hover:bg-[#182332]'
               }`}
           >
-            <LayoutDashboard className="w-3.5 h-3.5" />
+            <LayoutDashboard className="w-3.5 h-3.5 shrink-0" />
             <span>Breakdown</span>
           </button>
           <button
             onClick={() => setActiveTab('recommendations')}
-            className={`px-3 py-1.5 rounded-lg transition-all flex items-center gap-1.5 shrink-0 ${activeTab === 'recommendations'
+            className={`px-1.5 sm:px-3 py-1.5 rounded-lg transition-all flex items-center justify-center gap-1 sm:gap-1.5 shrink-0 ${activeTab === 'recommendations'
                 ? 'bg-white dark:bg-[#182332] text-slate-950 dark:text-white shadow-xs font-bold'
                 : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-200/60 dark:hover:bg-[#182332]'
               }`}
           >
-            <TrendingUp className="w-3.5 h-3.5" />
+            <TrendingUp className="w-3.5 h-3.5 shrink-0" />
             <span>Actions</span>
           </button>
           <button
             onClick={() => setActiveTab('tech')}
-            className={`px-3 py-1.5 rounded-lg transition-all flex items-center gap-1.5 shrink-0 ${activeTab === 'tech'
+            className={`px-1.5 sm:px-3 py-1.5 rounded-lg transition-all flex items-center justify-center gap-1 sm:gap-1.5 shrink-0 ${activeTab === 'tech'
                 ? 'bg-white dark:bg-[#182332] text-slate-950 dark:text-white shadow-xs font-bold'
                 : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-200/60 dark:hover:bg-[#182332]'
               }`}
           >
-            <Code2 className="w-3.5 h-3.5" />
-            <span>Tech Stack</span>
+            <Code2 className="w-3.5 h-3.5 shrink-0" />
+            <span>Tech</span>
           </button>
         </div>
 
@@ -188,15 +197,15 @@ export default function ProjectModal({ project, onClose }) {
             {/* Direct Asset / Live Link Action Banner */}
             {project.fileUrl && (
               <div className="mt-4 p-4 bg-emerald-50 dark:bg-[#0A1613] rounded-2xl border border-emerald-200 dark:border-emerald-800/60 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                <div className="flex items-center gap-3">
+                <div className="flex items-center gap-3 min-w-0">
                   <div className="p-2.5 bg-emerald-600 text-white rounded-xl shrink-0">
                     <FileSpreadsheet className="w-5 h-5" />
                   </div>
-                  <div>
+                  <div className="min-w-0">
                     <span className="font-grotesk font-bold text-sm text-slate-900 dark:text-white block">
                       Download Project File & Model Asset
                     </span>
-                    <span className="font-mono text-xs text-emerald-700 dark:text-emerald-400">
+                    <span className="font-mono text-xs text-emerald-700 dark:text-emerald-400 break-all block">
                       {project.fileName} • {project.fileType || 'Verified Analytical Asset'}
                     </span>
                   </div>
@@ -204,7 +213,7 @@ export default function ProjectModal({ project, onClose }) {
                 <a
                   href={project.fileUrl}
                   download={project.fileName || true}
-                  className="inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl font-sans text-xs font-bold transition-all shadow-sm shadow-emerald-600/30"
+                  className="inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl font-sans text-xs font-bold transition-all shadow-sm shadow-emerald-600/30 shrink-0"
                 >
                   <Download className="w-4 h-4" />
                   <span>Download Now</span>
@@ -214,15 +223,15 @@ export default function ProjectModal({ project, onClose }) {
 
             {project.liveUrl && !project.liveUrl.startsWith('#') && (
               <div className="mt-4 p-4 bg-emerald-50 dark:bg-[#0A1613] rounded-2xl border border-emerald-200 dark:border-emerald-800/60 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                <div className="flex items-center gap-3">
+                <div className="flex items-center gap-3 min-w-0">
                   <div className="p-2.5 bg-emerald-600 text-white rounded-xl shrink-0">
                     <ExternalLink className="w-5 h-5" />
                   </div>
-                  <div>
+                  <div className="min-w-0">
                     <span className="font-grotesk font-bold text-sm text-slate-900 dark:text-white block">
                       Live Deployed Web Application
                     </span>
-                    <span className="font-mono text-xs text-emerald-700 dark:text-emerald-400 truncate max-w-sm block">
+                    <span className="font-mono text-xs text-emerald-700 dark:text-emerald-400 break-all block">
                       {project.liveUrl}
                     </span>
                   </div>
@@ -231,7 +240,7 @@ export default function ProjectModal({ project, onClose }) {
                   href={project.liveUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl font-sans text-xs font-bold transition-all shadow-sm shadow-emerald-600/30"
+                  className="inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl font-sans text-xs font-bold transition-all shadow-sm shadow-emerald-600/30 shrink-0"
                 >
                   <ExternalLink className="w-4 h-4" />
                   <span>{project.actionLabel || 'Launch Live App'}</span>

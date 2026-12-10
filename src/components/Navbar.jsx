@@ -75,23 +75,23 @@ export default function Navbar({ theme, onToggleTheme, onOpenResume, onOpenComma
               T
             </div>
 
-            <div className="flex flex-col">
-              <span className="font-grotesk font-bold text-lg sm:text-xl text-slate-900 dark:text-white leading-none">
+            <div className="flex flex-col shrink-0">
+              <span className="font-grotesk font-bold text-lg sm:text-xl text-slate-900 dark:text-white leading-none whitespace-nowrap">
                 Tanu Chaudhary
               </span>
-              <span className="font-sans text-[11px] text-emerald-600 dark:text-emerald-400 font-semibold mt-0.5 tracking-wide">
+              <span className="font-sans text-[11px] text-emerald-600 dark:text-emerald-400 font-semibold mt-0.5 tracking-wide whitespace-nowrap">
                 Business Analyst
               </span>
             </div>
           </a>
 
           {/* Center Navigation Links */}
-          <nav className="hidden md:flex items-center gap-8">
+          <nav className="hidden lg:flex items-center gap-8">
             {navLinks.map((link) => (
               <a
                 key={link.name}
                 href={link.href}
-                className="font-sans font-medium text-sm text-slate-600 hover:text-emerald-600 dark:text-slate-300 dark:hover:text-emerald-400 transition-colors duration-200"
+                className="font-sans font-medium text-sm text-slate-600 hover:text-emerald-600 dark:text-slate-300 dark:hover:text-emerald-400 transition-colors duration-200 whitespace-nowrap"
               >
                 {link.name}
               </a>
@@ -99,7 +99,7 @@ export default function Navbar({ theme, onToggleTheme, onOpenResume, onOpenComma
           </nav>
 
           {/* Right Action Buttons */}
-          <div className="hidden md:flex items-center gap-3">
+          <div className="hidden lg:flex items-center gap-3 shrink-0">
 
             {/* Search Button (Command Palette) */}
             <button
@@ -123,7 +123,7 @@ export default function Navbar({ theme, onToggleTheme, onOpenResume, onOpenComma
             {onOpenResume && (
               <button
                 onClick={onOpenResume}
-                className="flex items-center gap-1.5 px-4 py-2 rounded-full font-sans font-semibold text-xs text-slate-700 dark:text-slate-200 bg-slate-100 hover:bg-slate-200 dark:bg-[#121620] dark:hover:bg-[#1A2030] border border-slate-200 dark:border-[#1E2536] hover:border-emerald-500/50 hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors"
+                className="flex items-center gap-1.5 px-4 py-2 rounded-full font-sans font-semibold text-xs text-slate-700 dark:text-slate-200 bg-slate-100 hover:bg-slate-200 dark:bg-[#121620] dark:hover:bg-[#1A2030] border border-slate-200 dark:border-[#1E2536] hover:border-emerald-500/50 hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors whitespace-nowrap shrink-0"
               >
                 <FileText className="w-3.5 h-3.5" />
                 <span>Resume</span>
@@ -133,15 +133,15 @@ export default function Navbar({ theme, onToggleTheme, onOpenResume, onOpenComma
             {/* Let's talk Button in Emerald Mint */}
             <a
               href="#contact"
-              className="flex items-center gap-2 px-5 py-2.5 rounded-full font-sans font-bold text-xs text-white bg-emerald-600 hover:bg-emerald-700 transition-all shadow-md shadow-emerald-600/30 hover:shadow-lg hover:shadow-emerald-600/40"
+              className="flex items-center gap-2 px-5 py-2.5 rounded-full font-sans font-bold text-xs text-white bg-emerald-600 hover:bg-emerald-700 transition-all shadow-md shadow-emerald-600/30 hover:shadow-lg hover:shadow-emerald-600/40 whitespace-nowrap shrink-0"
             >
               <MessageSquare className="w-3.5 h-3.5 text-white" />
               <span>Let's talk</span>
             </a>
           </div>
 
-          {/* Mobile Menu Controls */}
-          <div className="flex items-center gap-2 md:hidden">
+          {/* Mobile & Tablet Menu Controls */}
+          <div className="flex items-center gap-2 lg:hidden">
             <button
               onClick={onToggleTheme}
               className="p-2 rounded-full bg-slate-100 dark:bg-[#121620] text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-[#1E2536]"
@@ -180,7 +180,7 @@ export default function Navbar({ theme, onToggleTheme, onOpenResume, onOpenComma
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               onClick={() => setMobileMenuOpen(false)}
-              className="md:hidden fixed inset-0 top-[60px] bg-slate-950/60 backdrop-blur-xs z-40"
+              className="lg:hidden fixed inset-0 top-[60px] bg-slate-950/60 backdrop-blur-xs z-40"
             />
 
             {/* Slide Down Menu Panel */}
@@ -189,7 +189,7 @@ export default function Navbar({ theme, onToggleTheme, onOpenResume, onOpenComma
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -12 }}
               transition={{ duration: 0.2, ease: 'easeOut' }}
-              className="md:hidden fixed top-[60px] left-0 right-0 bg-white dark:bg-[#0B0E17] text-slate-900 dark:text-white border-b border-slate-200 dark:border-[#1E2536] px-6 py-6 shadow-2xl z-50 max-h-[calc(100vh-60px)] overflow-y-auto"
+              className="lg:hidden fixed top-[60px] left-0 right-0 bg-white dark:bg-[#0B0E17] text-slate-900 dark:text-white border-b border-slate-200 dark:border-[#1E2536] px-6 py-6 shadow-2xl z-50 max-h-[calc(100vh-60px)] overflow-y-auto"
             >
               <div className="flex flex-col gap-4">
                 {navLinks.map((link) => (
