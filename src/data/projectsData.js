@@ -59,7 +59,7 @@ export const projectsData = [
     featured: true,
     accentColor: "#DEC396",
     highlightBadge: "LIVE WEB APPLICATION",
-    liveUrl: "https://employee-attrtion-rate-analysis.vercel.app/app",
+    liveUrl: "https://employee-attrtion-rate-analysis.vercel.app/",
     fileUrl: null,
     fileName: null,
     fileType: null,
